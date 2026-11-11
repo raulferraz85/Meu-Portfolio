@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import type { RefObject } from 'react'
-import { sampleDroneFlight } from '../lib/droneFlight'
+import { advanceDroneArrival, sampleDroneFlight } from '../lib/droneFlight'
 import type { DroneMotion, FlightAnchor } from '../lib/droneFlight'
 
 const reducedQuery = '(prefers-reduced-motion: reduce)'
@@ -14,9 +14,10 @@ function subscribeVisibility(notify: () => void) {
   return () => document.removeEventListener('visibilitychange', notify)
 }
 
-export function useDroneFlight(root: RefObject<HTMLDivElement | null>) {
+export function useDroneFlight(root: RefObject<HTMLDivElement | null>, onArrival: () => void) {
   const layer = useRef<HTMLDivElement>(null)
   const motion = useRef<DroneMotion>({ x: 0, y: 0, bank: 0, pitch: 0 })
+  const arrival = useRef({ fired: false, settled: 0 })
   const reducedMotion = useSyncExternalStore(subscribeReduced, () => window.matchMedia(reducedQuery).matches, () => false)
   const visible = useSyncExternalStore(subscribeVisibility, () => !document.hidden, () => true)
 
@@ -42,6 +43,9 @@ export function useDroneFlight(root: RefObject<HTMLDivElement | null>) {
           y,
         }
       }).sort((a, b) => a.scroll - b.scroll)
+      // Mobile browser chrome can make 100svh shorter than the current viewport.
+      const end = anchors.at(-1)
+      if (end) end.scroll = Math.min(end.scroll, Math.max(0, document.documentElement.scrollHeight - window.innerHeight))
     }
     const place = (now: number, immediate = false) => {
       const dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0
@@ -57,6 +61,7 @@ export function useDroneFlight(root: RefObject<HTMLDivElement | null>) {
       current.pitch = reducedMotion || immediate || dt === 0 ? 0 : Math.max(-0.12, Math.min(0.12, dy / dt * 0.0003))
       element.style.transform = `translate3d(${current.x - size / 2}px, ${current.y - size / 2}px, 0)`
       element.style.opacity = '1'
+      if (advanceDroneArrival(arrival.current, anchors.at(-1), current, window.scrollY, immediate ? 0 : dt, visible && !reducedMotion)) onArrival()
     }
     const tick = (now: number) => { place(now); frame = requestAnimationFrame(tick) }
     const onScroll = () => { if (reducedMotion && visible) place(performance.now(), true) }
@@ -78,7 +83,7 @@ export function useDroneFlight(root: RefObject<HTMLDivElement | null>) {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
     }
-  }, [root, reducedMotion, visible])
+  }, [root, reducedMotion, visible, onArrival])
 
   return { layer, motion, reducedMotion, visible }
 }

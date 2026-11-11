@@ -10,4 +10,4 @@ export const graphProject = {
   ],
 } as const
 
-export const projectsClosing = 'esses foram apenas alguns dos meus projetos, espero que tenha gostado'
+export const projectsClosing = 'Tanto esse site quanto esses projetos que eu mostrei são apenas alguns dos meus trabalhos como programador. Espero que tenha gostado!'

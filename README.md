@@ -16,7 +16,7 @@ No PowerShell com execução de scripts restrita, usar `npm.cmd` no lugar de `np
 - Home em `/`, sem barra de navegação, com Hero responsivo e botões glass.
 - Apresentação atualizada, acesso a projetos e, abaixo, links discretos “WhatsApp” e “Ver currículo”, ambos em nova aba. Os links menores podem quebrar linha em telas estreitas.
 - Tipografia local: Space Grotesk, Inter e JetBrains Mono.
-- `/projetos` apresenta cinco seções: abertura, Projeto Grafos com arte e descrição integral, dois espaços vazios para trabalhos futuros e encerramento. Um único drone 3D acompanha a rolagem nativa com percurso medido a partir do conteúdo.
+- `/projetos` apresenta cinco seções: abertura, Projeto Grafos, Projeto Banco de Dados, um espaço vazio para trabalhos futuros e encerramento. Os dois projetos têm arte, descrição e “Ver mais” com conteúdo completo e screencast. Um único drone 3D acompanha a rolagem nativa com percurso medido a partir do conteúdo.
 - Conteúdo confirmado centralizado em `src/data/profile.ts`.
 - Avatar GLB com olhos e cabeça acompanhando o cursor, piscadas a cada 5 ± 0,8 segundos e respiração pelo nariz/expiração pela boca ao clicar, tocar ou usar Enter/Espaço. O retrato aprovado permanece como fallback. Ver `docs/avatar.md` para controles e limitações do modelo.
 - Toque direciona o olhar enquanto o dedo está sobre o avatar, sem bloquear rolagem vertical. Preferência por movimento reduzido e pausa quando oculto/fora da tela.

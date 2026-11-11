@@ -115,7 +115,13 @@ Todas as seções funcionais e com conteúdo confirmado.
 
 ## Etapa 5 — Projetos
 
-Status: Em andamento — experiência de cinco seções e Projeto Grafos implementados; conferência visual pendente.
+Status: Em andamento — experiência de cinco seções, Projeto Grafos e Projeto Banco de Dados implementados; conferência visual pendente.
+
+Adição do Projeto Banco de Dados:
+- Primeiro espaço reservado após Grafos preenchido com a arte e os três parágrafos resumidos fornecidos pelo usuário.
+- Nova rota `/projetos/banco-de-dados` com os seis parágrafos completos, negritos e o vídeo `video_banco.mp4` de 2min03s.
+- Moldura, player e formatação compartilhados com Grafos. O drone acompanha as novas âncoras sem alterar a Home ou o encerramento.
+- Build, lint e 20 testes passaram. Renderização React validou conteúdo e rotas; conferência visual/reprodução no navegador pendentes.
 
 Implementação solicitada — 11/11/2026:
 - Nova direção de composição substitui a galeria genérica nesta rota: abertura → Grafos → espaço vazio → espaço vazio → encerramento.

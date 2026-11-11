@@ -4,9 +4,9 @@ Solicitação de 11/11/2026, implementada na aplicação React/TypeScript existe
 
 ## Composição
 
-`/projetos` mantém cinco seções na ordem solicitada: abertura com título, Projeto Grafos, dois espaços vazios de tela inteira e encerramento. A segunda seção cresce conforme o conteúdo; as demais usam `100svh`, com fallback `100vh`.
+`/projetos` mantém cinco seções: abertura com título, Projeto Grafos, Projeto Banco de Dados, um espaço vazio de tela inteira e encerramento. Os dois projetos crescem conforme o conteúdo; as seções de tela inteira usam `100svh`, com fallback `100vh`.
 
-A descrição está em `src/data/projects.ts`, com os quatro parágrafos exatamente como fornecidos, incluindo pontuação e espaços duplos. O CSS preserva esses espaços. Os títulos das redes recebem negrito sem alterar o texto. A frase final também é literal.
+A descrição está em `src/data/projects.ts`, com os quatro parágrafos exatamente como fornecidos, incluindo pontuação e espaços duplos. O CSS preserva esses espaços. Os títulos das redes recebem negrito sem alterar o texto. O encerramento foi atualizado posteriormente pelo usuário, com correções de ortografia e botão de retorno à Home.
 
 A imagem disponível era `public/imagem_grafos.jfif`. Uma cópia idêntica foi colocada no caminho pedido: `public/images/projetos/Gemini_Generated_Image_k5x75jk5x75jk5x7.jfif`. O original foi preservado. A arte é exibida inteira, com dimensões reservadas e texto alternativo.
 
@@ -17,13 +17,31 @@ O contêiner e o rodapé da Home continuam iguais; somente a rota de projetos us
 - Um único `ProjectDrone` permanece montado ao atravessar as cinco seções.
 - `DroneScene.tsx` usa React Three Fiber e Three.js já instalados: corpo grafite, quatro braços, rotores com anéis de proteção, lente frontal violeta e iluminação branca/azul/violeta. Não requer GLB ou imagens externas.
 - Uma pequena camada fixa contém o Canvas. Sua posição é aplicada por frame sem atualizações React. `pointer-events: none` mantém cliques, seleção de texto e rolagem nativa disponíveis.
-- Oito marcadores de layout posicionam o voo: abertura, capa, aeroportos, músicas, algoritmos, espaços vazios e encerramento. `ResizeObserver`, resize e conclusão do carregamento de fontes recalculam as âncoras.
+- Dez marcadores de layout posicionam o voo: abertura, capa/aeroportos/músicas/algoritmos de Grafos, três pontos do Banco de Dados, espaço vazio e encerramento. `ResizeObserver`, resize e conclusão do carregamento de fontes recalculam as âncoras.
 - A curva depende da posição atual do scroll, de forma reversível. Interpolação exponencial amortece o movimento; a inclinação acompanha a velocidade. Rotores e flutuação continuam em repouso.
 - No celular o drone mede 92 px e usa uma faixa lateral reservada no conteúdo do projeto. Imagem e texto ficam empilhados. Os espaços futuros não têm mensagens, números, cards ou imagens.
 - Com movimento reduzido, o drone fica estático em cada ponto de referência, sem rotores, flutuação, inclinação ou interpolação de voo. O Canvas renderiza sob demanda. Aba oculta pausa os loops; listeners e observadores são removidos ao desmontar.
 - O código 3D é carregado sob demanda e compartilha dependências com o avatar. Erro de carregamento/WebGL ou perda de contexto utiliza uma silhueta SVG estática; o conteúdo segue acessível.
 
 ## Validação
+
+### Projeto Banco de Dados
+
+- O primeiro espaço reservado após Grafos recebeu o projeto acadêmico em grupo, com a imagem `public/images/projetos/banco_de_dados.jfif`, sem recorte, e os três parágrafos resumidos fornecidos pelo usuário, preservando os negritos.
+- “Ver mais” abre `/projetos/banco-de-dados`, com os seis parágrafos completos e o vídeo `public/video_banco.mp4` (2min03s, 7.030.123 bytes), sem alterações nos arquivos fornecidos.
+- Os dois projetos compartilham `ProjectCaseStudy` para título, retorno, moldura e player, além de `ProjectText` para negritos. A página de Grafos mantém seu texto, vídeo e GitHub; nenhum endereço de repositório foi inventado para Banco de Dados.
+- O vídeo tem controles nativos, reprodução inline, poster da nova arte e `preload="none"`, sem autoplay. A descrição mantém a largura de leitura e os estilos existentes.
+- Build, lint e 20 testes passaram. Renderização React no servidor validou ordem, cinco seções, dez âncoras, ambos os destinos de “Ver mais”, textos integrais com negritos e os players de cada projeto. Os arquivos no build são idênticos aos originais por SHA-256.
+- Conferência visual e reprodução no navegador continuam pendentes, conforme a limitação já registrada nesta sessão.
+
+### Comemoração no encerramento
+
+- A mensagem agora menciona o site e os projetos como exemplos dos trabalhos de Raul como programador. O botão “Voltar ao início” aparece logo abaixo e navega para `/`.
+- Três foguetes luminosos partem do centro e explodem em posições diferentes, com faíscas radiais, brilho e rastros. Confetes separados também partem do centro. A paleta usa violeta, azul e tons claros, sem som ou flash de tela. A sequência dura 3,8 segundos, com menos partículas no celular e camada sem interceptação de cliques.
+- O efeito é disparado quando o scroll chega à última âncora e o drone permanece a menos de 2 px do destino por 180 ms. Sair mais de 48 px da zona final rearma a comemoração para a próxima chegada, evitando disparos repetidos por pequenas oscilações. Uma nova chegada reinicia a sequência mesmo se a anterior ainda estiver ativa.
+- Movimento reduzido desativa a comemoração; ocultar a aba, redimensionar a janela ou sair da rota cancela o efeito e seus listeners/frames.
+- A última âncora é limitada ao scroll máximo real para permanecer alcançável quando a barra do navegador móvel altera a altura visível.
+- Testes cobrem chegada, estabilização, disparo único, retorno da rolagem e bloqueio por movimento reduzido/aba oculta. A conferência visual continua pendente.
 
 ### Página completa do Projeto Grafos
 

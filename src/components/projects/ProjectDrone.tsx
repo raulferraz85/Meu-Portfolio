@@ -1,6 +1,7 @@
 import { Component, lazy, Suspense, useCallback, useState } from 'react'
 import type { ReactNode, RefObject } from 'react'
 import { useDroneFlight } from '../../hooks/useDroneFlight'
+import { ProjectCelebration } from './ProjectCelebration'
 
 const DroneScene = lazy(() => import('./DroneScene'))
 
@@ -25,10 +26,14 @@ class DroneBoundary extends Component<{ children: ReactNode }, { failed: boolean
 }
 
 export function ProjectDrone({ root }: { root: RefObject<HTMLDivElement | null> }) {
-  const { layer, motion, reducedMotion, visible } = useDroneFlight(root)
+  const [celebration, setCelebration] = useState({ id: 0, active: false })
+  const onArrival = useCallback(() => setCelebration((state) => ({ id: state.id + 1, active: true })), [])
+  const onComplete = useCallback(() => setCelebration((state) => ({ ...state, active: false })), [])
+  const { layer, motion, reducedMotion, visible } = useDroneFlight(root, onArrival)
   const [failed, setFailed] = useState(false)
   const onFailure = useCallback(() => setFailed(true), [])
   return (
+    <>
     <div ref={layer} className="projects-drone" aria-hidden="true">
       {failed ? <DroneFallback /> : (
         <DroneBoundary>
@@ -38,5 +43,7 @@ export function ProjectDrone({ root }: { root: RefObject<HTMLDivElement | null> 
         </DroneBoundary>
       )}
     </div>
+    {celebration.active && <ProjectCelebration key={celebration.id} onComplete={onComplete} />}
+    </>
   )
 }

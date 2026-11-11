@@ -72,7 +72,7 @@ Página pessoal com rolagem vertical e as seguintes seções:
 Em 11/11/2026, o usuário definiu uma apresentação com cinco seções, substituindo a página provisória e a composição anterior de galeria nesta rota:
 1. Abertura de tela inteira com somente “Projetos” e um drone 3D.
 2. Projeto Grafos com imagem fornecida e quatro parágrafos preservados integralmente.
-3. Seção de tela inteira sem conteúdo, para um projeto futuro.
+3. Projeto Banco de Dados, adicionado posteriormente com imagem, resumo e “Ver mais” para a descrição completa e screencast em `/projetos/banco-de-dados`.
 4. Outra seção de tela inteira sem conteúdo.
 5. Encerramento de tela inteira com somente a frase fornecida e o drone.
 

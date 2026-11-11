@@ -11,6 +11,33 @@ export interface DroneMotion {
   pitch: number
 }
 
+export interface DroneArrival {
+  fired: boolean
+  settled: number
+}
+
+/** Fire on each settled arrival; leaving the end zone rearms the celebration. */
+export function advanceDroneArrival(
+  state: DroneArrival, end: FlightAnchor | undefined, position: Pick<DroneMotion, 'x' | 'y'>,
+  scroll: number, delta: number, enabled: boolean,
+): boolean {
+  // A separate exit threshold prevents tiny scroll movements from retriggering.
+  if (end && scroll < end.scroll - 48) {
+    state.fired = false
+    state.settled = 0
+    return false
+  }
+  if (state.fired) return false
+  if (!enabled || !end || scroll < end.scroll - 8 || Math.hypot(position.x - end.x, position.y - end.y) >= 2) {
+    state.settled = 0
+    return false
+  }
+  state.settled += Number.isFinite(delta) ? Math.max(0, Math.min(delta, 0.05)) : 0
+  if (state.settled < 0.18) return false
+  state.fired = true
+  return true
+}
+
 /** Reversible, bounded curves between anchors measured from the actual layout. */
 export function sampleDroneFlight(anchors: readonly FlightAnchor[], scroll: number, reducedMotion = false) {
   if (!anchors.length) return { x: 0, y: 0 }

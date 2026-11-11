@@ -1,6 +1,8 @@
 import { useRef } from 'react'
 import { GlassButton } from '../components/GlassButton'
 import { ProjectDrone } from '../components/projects/ProjectDrone'
+import { ProjectText } from '../components/projects/ProjectText'
+import { databaseProject } from '../data/databaseProject'
 import { graphProject, projectsClosing } from '../data/projects'
 import './projects.css'
 
@@ -45,14 +47,39 @@ export function Projects() {
         </div>
       </section>
 
-      <section className="projects-screen projects-empty projects-empty-one" data-flight-section aria-hidden="true">
-        <span className="flight-anchor flight-empty-one" data-flight-anchor data-flight-y="0.5" />
+      <section className="graph-project database-project" data-flight-section aria-labelledby="database-title">
+        <div className="container project-inner">
+          <h2 id="database-title">{databaseProject.title}</h2>
+          <div className="graph-lead">
+            <figure className="graph-art-frame">
+              <img src={databaseProject.image} alt={databaseProject.imageAlt} width="1376" height="768" loading="lazy" />
+            </figure>
+            <p><ProjectText text={databaseProject.summary[0]} /></p>
+            <span className="flight-anchor flight-cover" data-flight-anchor data-flight-y="0.35" />
+          </div>
+          <div className="graph-detail graph-airports">
+            <p><ProjectText text={databaseProject.summary[1]} /></p>
+            <span className="flight-anchor flight-left" data-flight-anchor data-flight-y="0.5" />
+          </div>
+          <div className="graph-detail">
+            <p><ProjectText text={databaseProject.summary[2]} /></p>
+            <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
+          </div>
+          <div className="graph-more">
+            <GlassButton className="project-small-button" to={databaseProject.route}>Ver mais <span aria-hidden="true">↗</span></GlassButton>
+          </div>
+        </div>
       </section>
       <section className="projects-screen projects-empty projects-empty-two" data-flight-section aria-hidden="true">
         <span className="flight-anchor flight-empty-two" data-flight-anchor data-flight-y="0.45" />
       </section>
       <section className="projects-screen projects-closing" data-flight-section aria-label="Encerramento">
-        <div className="container"><p>{projectsClosing}</p></div>
+        <div className="container">
+          <div className="projects-closing-copy">
+            <p>{projectsClosing}</p>
+            <GlassButton className="project-small-button" to="/">Voltar ao início <span aria-hidden="true">↗</span></GlassButton>
+          </div>
+        </div>
         <span className="flight-anchor flight-closing" data-flight-anchor data-flight-y="0.52" />
       </section>
     </div>
