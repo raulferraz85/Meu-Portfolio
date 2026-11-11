@@ -69,12 +69,14 @@ Página pessoal com rolagem vertical e as seguintes seções:
 
 ### Projetos — "/projetos"
 
-Galeria visual com:
-- Cards de projetos.
-- Imagens e prévias.
-- Filtros por tecnologia e área.
-- Animações discretas ao interagir.
-- Navegação para os detalhes de cada projeto.
+Em 11/11/2026, o usuário definiu uma apresentação com cinco seções, substituindo a página provisória e a composição anterior de galeria nesta rota:
+1. Abertura de tela inteira com somente “Projetos” e um drone 3D.
+2. Projeto Grafos com imagem fornecida e quatro parágrafos preservados integralmente.
+3. Seção de tela inteira sem conteúdo, para um projeto futuro.
+4. Outra seção de tela inteira sem conteúdo.
+5. Encerramento de tela inteira com somente a frase fornecida e o drone.
+
+Um único drone persistente acompanha a rolagem nativa e alterna os lados conforme as âncoras reais de layout. Ver `docs/projetos.md`. Filtros, cards e páginas de detalhes continuam fora desta implementação.
 
 ### Detalhes — "/projetos/:slug"
 

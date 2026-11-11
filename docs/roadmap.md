@@ -115,7 +115,15 @@ Todas as seções funcionais e com conteúdo confirmado.
 
 ## Etapa 5 — Projetos
 
-Status: Pendente
+Status: Em andamento — experiência de cinco seções e Projeto Grafos implementados; conferência visual pendente.
+
+Implementação solicitada — 11/11/2026:
+- Nova direção de composição substitui a galeria genérica nesta rota: abertura → Grafos → espaço vazio → espaço vazio → encerramento.
+- Drone procedural único com rotores, iluminação violeta e voo reversível conforme âncoras reais de conteúdo. Responsividade, movimento reduzido, pausa em aba oculta e fallback estático implementados.
+- Imagem fornecida e quatro parágrafos integrais adicionados, sem revisar o texto. Nenhum projeto adicional inventado.
+- Build, lint e 17 testes passaram. Renderização React confirmou ordem, conteúdo literal, seções vazias e drone único; rota e imagem responderam no servidor local.
+- Conferência visual de desktop/celular e desempenho em hardware físico pendentes: host de abas indisponível e Computer Use interrompido por não conseguir determinar a URL do Edge com segurança.
+- Detalhes de manutenção e validação em `docs/projetos.md`.
 
 Tarefas:
 - [ ] Criar galeria.

@@ -16,7 +16,7 @@ No PowerShell com execução de scripts restrita, usar `npm.cmd` no lugar de `np
 - Home em `/`, sem barra de navegação, com Hero responsivo e botões glass.
 - Apresentação atualizada, acesso a projetos e, abaixo, links discretos “WhatsApp” e “Ver currículo”, ambos em nova aba. Os links menores podem quebrar linha em telas estreitas.
 - Tipografia local: Space Grotesk, Inter e JetBrains Mono.
-- `/projetos` tem apenas uma página provisória para o destino do CTA; a galeria pertence à Etapa 5.
+- `/projetos` apresenta cinco seções: abertura, Projeto Grafos com arte e descrição integral, dois espaços vazios para trabalhos futuros e encerramento. Um único drone 3D acompanha a rolagem nativa com percurso medido a partir do conteúdo.
 - Conteúdo confirmado centralizado em `src/data/profile.ts`.
 - Avatar GLB com olhos e cabeça acompanhando o cursor, piscadas a cada 5 ± 0,8 segundos e respiração pelo nariz/expiração pela boca ao clicar, tocar ou usar Enter/Espaço. O retrato aprovado permanece como fallback. Ver `docs/avatar.md` para controles e limitações do modelo.
 - Toque direciona o olhar enquanto o dedo está sobre o avatar, sem bloquear rolagem vertical. Preferência por movimento reduzido e pausa quando oculto/fora da tela.
@@ -37,6 +37,8 @@ npm test
 ```
 
 ## Documentação
+
+A experiência de projetos está em `src/pages/Projects.tsx` e `projects.css`; o drone procedural em `src/components/projects/`, seu percurso em `useDroneFlight.ts`/`droneFlight.ts` e o texto fornecido em `src/data/projects.ts`. Ver `docs/projetos.md` para composição, acessibilidade e limites da validação.
 
 As especificações existentes estão em `docs/AGENTS.md`, `docs/desing.md`, `docs/avatar.md`, `docs/portifolio.md` e `docs/roadmap.md`. As grafias originais dos arquivos foram preservadas.
 

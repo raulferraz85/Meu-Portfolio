@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "eslint . --max-warnings 0",
-    "test": "node --experimental-strip-types --test tests/avatarMotion.test.ts tests/avatarRig.test.ts",
+    "test": "node --experimental-strip-types --test tests/avatarMotion.test.ts tests/avatarRig.test.ts tests/droneFlight.test.ts",
     "preview": "vite preview"
   },
   "dependencies": {

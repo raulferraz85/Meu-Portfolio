@@ -1,12 +1,60 @@
+import { useRef } from 'react'
 import { GlassButton } from '../components/GlassButton'
+import { ProjectDrone } from '../components/projects/ProjectDrone'
+import { graphProject, projectsClosing } from '../data/projects'
+import './projects.css'
 
 export function Projects() {
+  const root = useRef<HTMLDivElement>(null)
+  const [intro, airports, music, algorithms] = graphProject.paragraphs
+  const airportLead = airports.indexOf('.') + 1
+  const musicLead = music.indexOf('.') + 1
   return (
-    <section className="placeholder-page" aria-labelledby="projects-title">
-      <p className="eyebrow">Portfólio / Projetos</p>
-      <h1 id="projects-title">Projetos<span className="title-dot">.</span></h1>
-      <p>A seleção de projetos está em preparação. Em breve, você poderá conhecer os trabalhos por aqui.</p>
-      <GlassButton to="/">Voltar ao início <span aria-hidden="true">↗</span></GlassButton>
-    </section>
+    <div ref={root} className="projects-experience">
+      <ProjectDrone root={root} />
+      <section className="projects-opening projects-screen" data-flight-section aria-labelledby="projects-title">
+        <div className="container"><h1 id="projects-title">Projetos</h1></div>
+        <span className="flight-anchor flight-opening" data-flight-anchor data-flight-y="0.48" data-flight-mobile-y="0.63" />
+      </section>
+
+      <section className="graph-project" data-flight-section aria-labelledby="graph-title">
+        <div className="container project-inner">
+          <h2 id="graph-title">{graphProject.title}</h2>
+          <div className="graph-lead">
+            <figure className="graph-art-frame">
+              <img src={graphProject.image} alt="Rede de nós e conexões luminosas em tons de azul, violeta e rosa." width="1376" height="768" loading="lazy" />
+            </figure>
+            <p>{intro}</p>
+            <span className="flight-anchor flight-cover" data-flight-anchor data-flight-y="0.35" />
+          </div>
+          <div className="graph-detail graph-airports">
+            <p><strong>{airports.slice(0, airportLead)}</strong>{airports.slice(airportLead)}</p>
+            <span className="flight-anchor flight-left" data-flight-anchor data-flight-y="0.5" />
+          </div>
+          <div className="graph-detail graph-music">
+            <p><strong>{music.slice(0, musicLead)}</strong>{music.slice(musicLead)}</p>
+            <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
+          </div>
+          <div className="graph-detail graph-algorithms">
+            <p>{algorithms}</p>
+            <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.48" />
+          </div>
+          <div className="graph-more">
+            <GlassButton className="project-small-button" to="/projetos/grafos">Ver mais <span aria-hidden="true">↗</span></GlassButton>
+          </div>
+        </div>
+      </section>
+
+      <section className="projects-screen projects-empty projects-empty-one" data-flight-section aria-hidden="true">
+        <span className="flight-anchor flight-empty-one" data-flight-anchor data-flight-y="0.5" />
+      </section>
+      <section className="projects-screen projects-empty projects-empty-two" data-flight-section aria-hidden="true">
+        <span className="flight-anchor flight-empty-two" data-flight-anchor data-flight-y="0.45" />
+      </section>
+      <section className="projects-screen projects-closing" data-flight-section aria-label="Encerramento">
+        <div className="container"><p>{projectsClosing}</p></div>
+        <span className="flight-anchor flight-closing" data-flight-anchor data-flight-y="0.52" />
+      </section>
+    </div>
   )
 }

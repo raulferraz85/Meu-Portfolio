@@ -16,6 +16,7 @@ export function Home() {
           <div className="hero-secondary-actions">
             <GlassButton href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></GlassButton>
             <GlassButton href={profile.resume} target="_blank" rel="noopener noreferrer">Ver currículo <span aria-hidden="true">↗</span></GlassButton>
+            <GlassButton href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></GlassButton>
           </div>
         </div>
       </div>

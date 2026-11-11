@@ -1,0 +1,59 @@
+.projects-main { width: 100%; }
+.projects-experience { position: relative; isolation: isolate; overflow: clip; }
+.projects-screen { position: relative; min-height: 100vh; min-height: 100svh; }
+.projects-opening { display: flex; align-items: center; background: radial-gradient(ellipse at 73% 47%, #8b7cf61b, transparent 46%); }
+.projects-opening h1 { position: relative; width: fit-content; font-size: clamp(88px, 12vw, 176px); letter-spacing: -0.065em; line-height: 1.05; font-weight: 500; }
+.projects-drone { position: fixed; z-index: 3; left: 0; top: 0; width: clamp(180px, 20vw, 270px); aspect-ratio: 1; pointer-events: none; opacity: 0; will-change: transform; }
+.projects-drone * { pointer-events: none !important; }
+.drone-fallback { display: block; width: 100%; height: 100%; }
+.flight-anchor { position: absolute; display: block; width: 1px; height: 1px; pointer-events: none; }
+.flight-opening { left: 76%; top: 48%; }
+.graph-project { position: relative; padding-block: clamp(72px, 10vw, 144px); background: radial-gradient(ellipse at 5% 35%, #6daaf709, transparent 40%); }
+.graph-project h2 { margin: 0 0 56px; font: 500 clamp(44px, 6vw, 80px)/1.08 var(--font-display); letter-spacing: -0.05em; }
+.graph-project p { margin: 0; color: var(--color-muted); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.95; white-space: pre-wrap; }
+.graph-project strong { font-weight: 500; color: var(--color-foreground); }
+.graph-lead { position: relative; display: grid; grid-template-columns: 1.45fr 1fr; align-items: end; gap: clamp(32px, 5vw, 72px); padding-top: 112px; }
+.graph-art-frame { min-width: 0; margin: 0; padding: clamp(5px, 1vw, 12px); border: 1px solid #8b7cf62b; border-radius: 16px; background: #10131c; box-shadow: 0 24px 64px #00000040; }
+.graph-lead img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.graph-more { margin-top: 24px; }
+.graph-lead p { max-width: 380px; padding-bottom: 4px; }
+.flight-cover { left: 85%; top: 28px; }
+.graph-detail { position: relative; margin-top: clamp(96px, 13vw, 180px); min-height: 250px; display: flex; align-items: center; }
+.graph-detail p { width: 63%; max-width: 700px; }
+.graph-airports { justify-content: flex-end; }
+.flight-left { left: 13%; top: 50%; }
+.flight-right { left: 87%; top: 50%; }
+.graph-algorithms { min-height: 200px; }
+.graph-algorithms p { color: #c5c9d5; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.8; }
+.projects-empty { background: radial-gradient(ellipse at 65% 50%, #8b7cf612, transparent 50%), radial-gradient(ellipse at 20% 75%, #6daaf709, transparent 48%); }
+.projects-empty-two { background: radial-gradient(ellipse at 30% 45%, #8b7cf616, transparent 52%); }
+.projects-empty::before { content: ''; position: absolute; width: min(65vw, 800px); aspect-ratio: 1; border: 1px solid #a8b0c208; border-radius: 50%; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.flight-empty-one { left: 30%; top: 50%; }
+.flight-empty-two { left: 72%; top: 45%; }
+.projects-closing { display: flex; align-items: center; background: radial-gradient(ellipse at 80% 55%, #8b7cf613, transparent 50%); }
+.projects-closing p { width: 66%; margin: 0; max-width: 800px; font: 500 clamp(34px, 4.8vw, 66px)/1.3 var(--font-display); letter-spacing: -0.035em; text-wrap: balance; }
+.flight-closing { left: 83%; top: 52%; }
+@media (min-width: 701px) and (max-width: 1000px) {
+  .graph-lead { grid-template-columns: 1fr; padding-right: 180px; }
+  .graph-lead p { max-width: 580px; }
+  .graph-detail p { width: 65%; }
+  .flight-cover { left: 87%; top: 36%; }
+}
+@media (max-width: 700px) {
+  .projects-drone { width: 92px; }
+  .projects-opening h1 { font-size: clamp(68px, 18vw, 122px); }
+  .projects-opening { align-items: flex-start; padding-top: 32svh; }
+  .flight-opening { left: 54%; top: 63%; }
+  .graph-project { padding-block: 72px; }
+  .project-inner { padding-right: 74px; }
+  .graph-project h2 { font-size: clamp(36px, 8vw, 56px); margin-bottom: 32px; }
+  .graph-lead { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding-top: 0; }
+  .graph-project p { font-size: 15px; line-height: 1.85; }
+  .graph-detail { min-height: 0; margin-top: 64px; }
+  .graph-detail p { width: 100%; }
+  .graph-algorithms p { font-size: 17px; }
+  .graph-project .flight-anchor { left: calc(100% + 48px); top: 50%; }
+  .projects-closing p { width: calc(100% - 74px); font-size: clamp(29px, 6.5vw, 46px); }
+  .flight-closing { left: calc(100% - 48px); }
+  .projects-empty::before { width: 84vw; }
+}
