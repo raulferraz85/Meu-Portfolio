@@ -5,7 +5,7 @@ import { useAvatarInteraction } from '../../hooks/useAvatarInteraction'
 import { AvatarScene } from './AvatarScene'
 
 export default function Avatar3D({ fallback }: { fallback: ReactNode }) {
-  const { region, interaction, reducedMotion, finePointer, active, onPointerMove, onPointerLeave, onKeyDown, reactToClick } = useAvatarInteraction()
+  const { region, interaction, reducedMotion, finePointer, active, onPointerMove, onPointerEnd, resetPointer, onKeyDown, reactToClick } = useAvatarInteraction()
   const [ready, setReady] = useState(false)
   const [failed, setFailed] = useState(false)
   const onReady = useCallback(() => setReady(true), [])
@@ -20,11 +20,13 @@ export default function Avatar3D({ fallback }: { fallback: ReactNode }) {
       className={`avatar-interactive${interactive ? ' is-ready' : ''}`}
       role={interactive ? 'button' : 'img'}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={interactive ? 'Avatar 3D de Raul Ferraz. Clique ou pressione Enter para cumprimentar.' : 'Avatar 3D de Raul Ferraz'}
+      aria-label={interactive ? 'Avatar 3D de Raul Ferraz. Clique, toque ou pressione Enter ou Espaço para inspirar pelo nariz e soprar pela boca.' : 'Avatar 3D de Raul Ferraz'}
+      onPointerDown={onPointerMove}
       onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      onPointerCancel={onPointerLeave}
-      onBlur={onPointerLeave}
+      onPointerUp={onPointerEnd}
+      onPointerLeave={onPointerEnd}
+      onPointerCancel={resetPointer}
+      onBlur={resetPointer}
       onKeyDown={interactive ? onKeyDown : undefined}
     >
       {!ready && <div className="avatar-poster" aria-hidden="true">{fallback}</div>}

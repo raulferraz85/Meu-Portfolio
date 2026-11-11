@@ -1,7 +1,9 @@
 export const profile = {
   name: 'Raul Ferraz',
-  introduction: 'Estudante de Ciência da Computação na CESAR School.',
-  description: 'Meu interesse está em desenvolver software, explorar o backend e construir aplicações web. Bancos de dados e resolução de problemas também fazem parte desse caminho.',
+  introduction: 'Sou Raul Ferraz, estudante de Ciência da Computação.',
+  description: 'Desenvolvo aplicações web, conectando lógica, dados e interfaces para transformar ideias em soluções práticas. Além disso, tenho experiência com desenvolvimento de software, bancos de dados e automação de sistemas. Estou aberto a oportunidades.',
+  whatsapp: 'https://wa.me/5511957853018',
+  resume: '/curriculo-raul-ferraz.pdf',
   interests: ['Desenvolvimento de software', 'Backend', 'Aplicações web'],
   avatar: {
     src: '/assets/avatar/Retrato 3D com Luz Neon Roxa e Azul.png',

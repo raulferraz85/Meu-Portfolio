@@ -45,7 +45,7 @@ Utilizar hierarquia visual clara, títulos marcantes e textos legíveis.
 
 ### Desktop
 
-- Navbar flutuante.
+- Sem barra de navegação superior, por solicitação de 11/11/2026; espaçamento superior do Hero reduzido.
 - Hero com composição assimétrica.
 - Personagem em destaque à esquerda.
 - Nome e apresentação à direita.
@@ -54,7 +54,7 @@ Utilizar hierarquia visual clara, títulos marcantes e textos legíveis.
 
 ### Mobile
 
-- Navbar compacta e adaptada.
+- Acesso a projetos, WhatsApp e currículo pelo Hero, com botões empilhados em telas menores.
 - Personagem e texto reorganizados verticalmente.
 - Tipografia responsiva.
 - Botões acessíveis ao toque.

@@ -1,6 +1,5 @@
 import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
-import { Navbar } from './components/Navbar'
 import { GlassButton } from './components/GlassButton'
 import { Home } from './pages/Home'
 import { Projects } from './pages/Projects'
@@ -16,7 +15,6 @@ export function App() {
   return (
     <>
       <a className="skip-link" href="#main-content">Pular para o conteúdo</a>
-      <Navbar />
       <main id="main-content" className="container" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />

@@ -75,7 +75,30 @@ Evolução solicitada — 06/11/2026:
 - Quatorze verificações no Edge headless passaram: carregamento, cursor, clique/teclado/toque, retorno, navegação/remontagem, responsividade em 320/390 px, movimento reduzido sem frames contínuos, pausa fora da tela, evento de visibilidade e fallbacks por GLB inválido, WebGL indisponível e perda de contexto. Nenhum erro JavaScript nos fluxos normais. O evento de aba oculta foi simulado; desempenho em celular físico ainda depende do hardware.
 - Nenhum commit realizado nesta entrega, conforme solicitado.
 
+Evolução do avatar solicitada — 11/11/2026:
+- [x] Integrar o novo `personagem.glb` fornecido pelo usuário, com cópia idêntica em `public/models/raul-avatar.glb` (7.368.516 bytes).
+- [x] Aplicar acompanhamento independente dos olhos, preservando as rotações de repouso de Spine, Neck, Head, Eye_L e Eye_R.
+- [x] Implementar piscadas de 140 ms a cada 5 ± 0,8 s, nas duas malhas do rosto.
+- [x] Implementar inspiração pelo nariz e expiração pela boca ao clicar/tocar/usar teclado, coordenando as cinco shape keys com transições suaves.
+- [x] Suportar acompanhamento do cursor pela página e do dedo sobre o avatar, mantendo rolagem vertical e movimento reduzido.
+- [x] Validar build, lint e 13 testes, incluindo leitura do GLB real e aplicação dos morphs na pele e no interior da boca. Home e modelo responderam pelo servidor local.
+- [ ] Conferir visualmente o modelo novo no navegador e validar naturalidade/toque/desempenho em celular físico. O acesso às abas estava indisponível e o Computer Use interrompeu o controle do Edge por não conseguir identificar a URL atual com segurança.
+- O novo guia do usuário substitui as limitações faciais do recurso de 06/11. As limitações de textura da pálpebra, movimento da base e refinamento dos morphs continuam documentadas em `docs/avatar.md`.
+
 ## Etapa 4 — Conteúdo pessoal
+
+Ajuste da Home solicitado — 11/11/2026:
+- Barra superior removida por completo, incluindo logo e links, e espaçamento inicial reduzido.
+- Apresentação atualizada com o texto fornecido pelo usuário e correções de ortografia.
+- “Explorar projetos” preservado. Abaixo, “Vamos conversar” à esquerda (risco vermelho) e “Baixar currículo” à direita (risco laranja), seguindo a indicação final da imagem.
+- WhatsApp usa o link fornecido, com nova aba e `noopener noreferrer`. PDF original copiado sem alterações para `public/curriculo-raul-ferraz.pdf` e oferecido para download.
+- Componente GlassButton reutilizado para links internos, externos e download; estilos escuros/roxos, foco visível, transições suaves e empilhamento em telas menores.
+- Build, lint e 13 testes do avatar passaram; links conferidos por renderização React no servidor. Conferência visual do novo layout não realizada nesta alteração.
+
+Ajuste posterior dos links de contato e currículo:
+- “Vamos conversar” passou a “WhatsApp”; “Baixar currículo” passou a “Ver currículo”, abrindo o PDF em nova aba sem o atributo de download.
+- Os dois links receberam tipografia, ícones, bordas e fundos mais discretos, com largura ajustada ao conteúdo e quebra de linha quando necessário. “Explorar projetos” mantém o destaque principal.
+- Build e lint passaram após o ajuste.
 
 Status: Pendente
 

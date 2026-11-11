@@ -33,7 +33,8 @@ Página pessoal com rolagem vertical e as seguintes seções:
    - Nome e apresentação.
    - Personagem GLB interativo com fallback estático, conforme solicitação de 06/11/2026.
    - Botão para explorar os projetos.
-   - Barra de navegação flutuante.
+   - Sem barra de navegação superior (solicitação de 11/11/2026).
+   - Links menores e discretos “WhatsApp” e “Ver currículo” abaixo de “Explorar projetos”, respectivamente à esquerda e à direita; ambos abrem em nova aba e podem quebrar linha em telas estreitas.
 
 2. Sobre mim
    - Formação, interesses e objetivos.

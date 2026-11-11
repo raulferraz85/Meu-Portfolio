@@ -40,22 +40,53 @@ export function useAvatarInteraction() {
   }, [])
 
   useEffect(() => {
-    if (!visible || !inView || reducedMotion || !finePointer) resetPointer()
-  }, [visible, inView, reducedMotion, finePointer, resetPointer])
+    if (!visible || !inView || reducedMotion) resetPointer()
+  }, [visible, inView, reducedMotion, resetPointer])
 
   useEffect(() => {
     window.addEventListener('blur', resetPointer)
     return () => window.removeEventListener('blur', resetPointer)
   }, [resetPointer])
 
+  useEffect(() => {
+    if (!visible || !inView || reducedMotion) return
+    const onMouseMove = (event: globalThis.PointerEvent) => {
+      if (event.pointerType === 'touch' || !region.current) return
+      const rect = region.current.getBoundingClientRect()
+      // Aim relative to the face, even when the cursor is over the page copy.
+      const originX = rect.left + rect.width * 0.5
+      const originY = rect.top + rect.height * 0.3
+      const spanX = event.clientX < originX ? originX : window.innerWidth - originX
+      const spanY = event.clientY < originY ? originY : window.innerHeight - originY
+      Object.assign(interaction.current.target, {
+        x: Math.max(-1, Math.min(1, (event.clientX - originX) / Math.max(spanX, 1))),
+        y: Math.max(-1, Math.min(1, (event.clientY - originY) / Math.max(spanY, 1))),
+        active: true,
+      })
+    }
+    const onWindowLeave = (event: globalThis.PointerEvent) => {
+      if (event.relatedTarget === null) resetPointer()
+    }
+    window.addEventListener('pointermove', onMouseMove, { passive: true })
+    window.addEventListener('pointerout', onWindowLeave)
+    return () => {
+      window.removeEventListener('pointermove', onMouseMove)
+      window.removeEventListener('pointerout', onWindowLeave)
+    }
+  }, [visible, inView, reducedMotion, resetPointer])
+
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
-    if (!finePointer || reducedMotion || event.pointerType === 'touch') return
+    if (event.pointerType !== 'touch' || !event.isPrimary || reducedMotion || !visible || !inView) return
     const rect = event.currentTarget.getBoundingClientRect()
     Object.assign(interaction.current.target, {
       x: Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1)),
-      y: Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1)),
+      y: Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.3) * 2)),
       active: true,
     })
+  }
+
+  function onPointerEnd(event: PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === 'touch') resetPointer()
   }
 
   function reactToClick() {
@@ -72,7 +103,7 @@ export function useAvatarInteraction() {
   return {
     region, interaction, reducedMotion, finePointer,
     active: visible && inView,
-    onPointerMove, onPointerLeave: resetPointer, onKeyDown, reactToClick,
+    onPointerMove, onPointerEnd, resetPointer, onKeyDown, reactToClick,
   }
 }
 

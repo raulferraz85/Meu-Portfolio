@@ -11,7 +11,13 @@ export function Home() {
         <h1 id="hero-title">Raul<br /><span>Ferraz<span className="title-dot">.</span></span></h1>
         <p className="hero-intro">{profile.introduction}</p>
         <p className="hero-description">{profile.description}</p>
-        <GlassButton to="/projetos">Explorar projetos <span aria-hidden="true">↗</span></GlassButton>
+        <div className="hero-actions">
+          <GlassButton className="hero-projects" to="/projetos">Explorar projetos <span aria-hidden="true">↗</span></GlassButton>
+          <div className="hero-secondary-actions">
+            <GlassButton href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></GlassButton>
+            <GlassButton href={profile.resume} target="_blank" rel="noopener noreferrer">Ver currículo <span aria-hidden="true">↗</span></GlassButton>
+          </div>
+        </div>
       </div>
       <div className="hero-bottom">
         <span className="eyebrow">Áreas de interesse</span>
