@@ -54,7 +54,7 @@
   .graph-project h2 { font-size: clamp(36px, 8vw, 56px); margin-bottom: 32px; padding-right: var(--mobile-flight-lane); }
   .graph-lead { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding-top: 0; padding-right: var(--mobile-flight-lane); }
   .graph-project p { font-size: 15px; line-height: 1.85; }
-  .graph-detail { min-height: 0; margin-top: 224px; padding-right: var(--mobile-flight-lane); }
+  .graph-detail { min-height: 0; margin-top: clamp(288px, 60vw, 360px); padding-right: var(--mobile-flight-lane); }
   .graph-detail.graph-airports { padding-left: var(--mobile-flight-lane); padding-right: 0; }
   .graph-detail.graph-algorithms { margin-top: 64px; }
   .graph-detail p { width: 100%; }

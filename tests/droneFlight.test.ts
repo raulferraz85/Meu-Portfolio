@@ -22,10 +22,12 @@ test('mobile flight zigzags between reading blocks while staying in bounds and o
       const left = 50
       const right = width - 50
       // Real layout can grow substantially when paragraphs wrap on a phone.
+      // Matches the mobile CSS gap: a longer scroll interval slows crossings.
+      const gap = Math.max(288, Math.min(width * 0.6, 360))
       const blocks = [
         { top: 1000, bottom: 1900, x: right },
-        { top: 2124, bottom: 2824, x: left },
-        { top: 3048, bottom: 3948, x: right },
+        { top: 1900 + gap, bottom: 2600 + gap, x: left },
+        { top: 2600 + gap * 2, bottom: 3500 + gap * 2, x: right },
       ]
       const route = blocks.flatMap((block) => mobileBlockAnchors(block.top, block.bottom, block.x, height, size))
       let minX = Infinity
@@ -47,6 +49,28 @@ test('mobile flight zigzags between reading blocks while staying in bounds and o
       assert.ok(maxX - minX >= width - 101, 'must cross to both sides instead of staying on one rail')
       for (const anchor of route) assert.deepEqual(sampleDroneFlight(route, anchor.scroll), { x: anchor.x, y: anchor.y })
     }
+  }
+})
+
+test('mobile crossings are at least 35 percent slower for the same scroll speed', () => {
+  for (const width of [320, 360, 390, 414, 640, 700]) {
+    const build = (gap: number) => [
+      ...mobileBlockAnchors(1000, 1900, width - 50, 844, 92),
+      ...mobileBlockAnchors(1900 + gap, 2600 + gap, 50, 844, 92),
+    ]
+    const peak = (route: ReturnType<typeof build>) => {
+      let maximum = 0
+      for (let scroll = route[1].scroll; scroll < route[2].scroll; scroll++) {
+        maximum = Math.max(maximum, Math.abs(sampleDroneFlight(route, scroll + 1).x - sampleDroneFlight(route, scroll).x))
+      }
+      return maximum
+    }
+    const previous = peak(build(224))
+    const current = peak(build(Math.max(288, Math.min(width * 0.6, 360))))
+    assert.ok(current <= previous * 0.65)
+    const route = build(Math.max(288, Math.min(width * 0.6, 360)))
+    assert.deepEqual(sampleDroneFlight(route, route[0].scroll), { x: width - 50, y: 422 })
+    assert.deepEqual(sampleDroneFlight(route, route.at(-1)!.scroll), { x: 50, y: 422 })
   }
 })
 

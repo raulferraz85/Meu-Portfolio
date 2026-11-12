@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router'
 import { GlassButton } from '../GlassButton'
+import { ArrowUpRight } from '../ArrowUpRight'
 import type { ProjectReturnState } from '../../lib/projectNavigation'
 
 export function ProjectMoreLink({ to, projectId }: { to: string; projectId: string }) {
@@ -11,6 +12,6 @@ export function ProjectMoreLink({ to, projectId }: { to: string; projectId: stri
       event.preventDefault()
       const state: ProjectReturnState = { projectReturn: { id: projectId, y: window.scrollY } }
       void navigate(to, { state })
-    }}>Ver mais <span aria-hidden="true">↗</span></GlassButton>
+    }}>Ver mais <ArrowUpRight /></GlassButton>
   )
 }

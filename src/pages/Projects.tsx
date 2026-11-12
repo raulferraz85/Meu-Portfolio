@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { GlassButton } from '../components/GlassButton'
+import { ArrowUpRight } from '../components/ArrowUpRight'
 import { ProjectDrone } from '../components/projects/ProjectDrone'
 import { ProjectMoreLink } from '../components/projects/ProjectMoreLink'
 import { ProjectText } from '../components/projects/ProjectText'
@@ -99,7 +100,7 @@ export function Projects() {
         <div className="container">
           <div className="projects-closing-copy">
             <p>{projectsClosing}</p>
-            <GlassButton className="project-small-button" to="/">Voltar ao início <span aria-hidden="true">↗</span></GlassButton>
+            <GlassButton className="project-small-button" to="/">Voltar ao início <ArrowUpRight /></GlassButton>
           </div>
         </div>
         <span className="flight-anchor flight-closing" data-flight-anchor data-flight-y="0.52" />

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { useLocation } from 'react-router'
 import { GlassButton } from '../GlassButton'
+import { ArrowUpRight } from '../ArrowUpRight'
 import { readProjectReturn } from '../../lib/projectNavigation'
 import '../../pages/graphProject.css'
 
@@ -46,7 +47,7 @@ export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotic
       <div className="graph-case-copy">
         {children}
         <footer className="project-case-actions">
-          {github && <GlassButton className="project-small-button" href={github} target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></GlassButton>}
+          {github && <GlassButton className="project-small-button" href={github} target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <ArrowUpRight /></GlassButton>}
           <GlassButton className="project-small-button" to={returnTo} state={returnState}><span aria-hidden="true">←</span> Voltar aos projetos</GlassButton>
         </footer>
       </div>
