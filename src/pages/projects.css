@@ -50,14 +50,17 @@
   .projects-opening { align-items: flex-start; padding-top: 32svh; }
   .flight-opening { left: 54%; top: 63%; }
   .graph-project { padding-block: 72px; }
-  .project-inner { padding-right: 74px; }
-  .graph-project h2 { font-size: clamp(36px, 8vw, 56px); margin-bottom: 32px; }
-  .graph-lead { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding-top: 0; }
+  .project-inner { --mobile-flight-lane: 82px; padding-right: 0; }
+  .graph-project h2 { font-size: clamp(36px, 8vw, 56px); margin-bottom: 32px; padding-right: var(--mobile-flight-lane); }
+  .graph-lead { display: flex; flex-direction: column; align-items: stretch; gap: 28px; padding-top: 0; padding-right: var(--mobile-flight-lane); }
   .graph-project p { font-size: 15px; line-height: 1.85; }
-  .graph-detail { min-height: 0; margin-top: 64px; }
+  .graph-detail { min-height: 0; margin-top: 224px; padding-right: var(--mobile-flight-lane); }
+  .graph-detail.graph-airports { padding-left: var(--mobile-flight-lane); padding-right: 0; }
+  .graph-detail.graph-algorithms { margin-top: 64px; }
   .graph-detail p { width: 100%; }
   .graph-algorithms p { font-size: 17px; }
-  .graph-project .flight-anchor { left: calc(100% + 48px); top: 50%; }
+  .graph-project .flight-anchor { left: calc(100% - 26px); top: 50%; }
+  .graph-project .flight-left { left: 26px; }
   .projects-closing-copy { width: calc(100% - 74px); }
   .projects-closing p { font-size: clamp(26px, 6vw, 36px); }
   .flight-closing { left: calc(100% - 48px); }

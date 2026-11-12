@@ -11,6 +11,13 @@ export interface DroneMotion {
   pitch: number
 }
 
+/** Hold a mobile drone in its free side lane until it clears the reading block. */
+export function mobileBlockAnchors(top: number, bottom: number, x: number, viewportHeight: number, droneSize: number): FlightAnchor[] {
+  const y = viewportHeight * 0.5
+  const clearance = droneSize / 2 + 24
+  return [{ scroll: top - clearance - y, x, y }, { scroll: bottom + clearance - y, x, y }]
+}
+
 export interface DroneArrival {
   fired: boolean
   settled: number

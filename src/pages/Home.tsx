@@ -1,5 +1,6 @@
 import { Avatar } from '../components/Avatar'
 import { GlassButton } from '../components/GlassButton'
+import { ArrowUpRight } from '../components/ArrowUpRight'
 import { profile } from '../data/profile'
 
 export function Home() {
@@ -12,11 +13,11 @@ export function Home() {
         <p className="hero-intro">{profile.introduction}</p>
         <p className="hero-description">{profile.description}</p>
         <div className="hero-actions">
-          <GlassButton className="hero-projects" to="/projetos">Explorar projetos <span aria-hidden="true">↗</span></GlassButton>
+          <GlassButton className="hero-projects" to="/projetos">Explorar projetos <ArrowUpRight /></GlassButton>
           <div className="hero-secondary-actions">
-            <GlassButton href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></GlassButton>
-            <GlassButton href={profile.resume} target="_blank" rel="noopener noreferrer">Ver currículo <span aria-hidden="true">↗</span></GlassButton>
-            <GlassButton href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></GlassButton>
+            <GlassButton href={profile.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight /></GlassButton>
+            <GlassButton href={profile.resume} target="_blank" rel="noopener noreferrer">Ver currículo <ArrowUpRight /></GlassButton>
+            <GlassButton href={profile.github} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight /></GlassButton>
           </div>
         </div>
       </div>

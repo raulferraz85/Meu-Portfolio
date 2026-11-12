@@ -1,6 +1,6 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import type { RefObject } from 'react'
-import { advanceDroneArrival, sampleDroneFlight } from '../lib/droneFlight'
+import { advanceDroneArrival, mobileBlockAnchors, sampleDroneFlight } from '../lib/droneFlight'
 import type { DroneMotion, FlightAnchor } from '../lib/droneFlight'
 
 const reducedQuery = '(prefers-reduced-motion: reduce)'
@@ -27,21 +27,28 @@ export function useDroneFlight(root: RefObject<HTMLDivElement | null>, onArrival
     if (!page || !element) return
     let anchors: FlightAnchor[] = []
     let size = 0
+    let mobile = false
     let frame = 0
     let lastTime = 0
     let disposed = false
 
     const measure = () => {
-      const mobile = window.innerWidth <= 700
+      mobile = window.innerWidth <= 700
       size = element.getBoundingClientRect().width
-      anchors = Array.from(page.querySelectorAll<HTMLElement>('[data-flight-anchor]')).map((anchor) => {
+      anchors = Array.from(page.querySelectorAll<HTMLElement>('[data-flight-anchor]')).flatMap((anchor) => {
         const rect = anchor.getBoundingClientRect()
-        const y = Number(mobile ? anchor.dataset.flightMobileY ?? anchor.dataset.flightY : anchor.dataset.flightY) * window.innerHeight
-        return {
-          scroll: rect.top + window.scrollY - y,
-          x: Math.min(window.innerWidth - size / 2 - 4, Math.max(size / 2 + 4, rect.left)),
-          y,
+        const x = Math.min(window.innerWidth - size / 2 - 4, Math.max(size / 2 + 4, rect.left))
+        const readingBlock = mobile ? anchor.closest<HTMLElement>('.graph-lead, .graph-detail') : null
+        if (readingBlock) {
+          const bounds = readingBlock.getBoundingClientRect()
+          return mobileBlockAnchors(bounds.top + window.scrollY, bounds.bottom + window.scrollY, x, window.innerHeight, size)
         }
+        const y = Number(mobile ? anchor.dataset.flightMobileY ?? anchor.dataset.flightY : anchor.dataset.flightY) * window.innerHeight
+        return [{
+          scroll: rect.top + window.scrollY - y,
+          x,
+          y,
+        }]
       }).sort((a, b) => a.scroll - b.scroll)
       // Mobile browser chrome can make 100svh shorter than the current viewport.
       const end = anchors.at(-1)
@@ -52,7 +59,9 @@ export function useDroneFlight(root: RefObject<HTMLDivElement | null>, onArrival
       lastTime = now
       const target = sampleDroneFlight(anchors, window.scrollY, reducedMotion)
       const current = motion.current
-      const alpha = immediate || reducedMotion ? 1 : 1 - Math.exp(-11 * dt)
+      // The scroll curve already eases mobile motion. Avoid lateral lag that
+      // would carry the drone over the next paragraph during a fast swipe.
+      const alpha = immediate || reducedMotion || mobile ? 1 : 1 - Math.exp(-11 * dt)
       const dx = (target.x - current.x) * alpha
       const dy = (target.y - current.y) * alpha
       current.x += dx

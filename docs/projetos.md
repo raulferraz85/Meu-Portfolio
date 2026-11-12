@@ -19,11 +19,19 @@ O contêiner e o rodapé da Home continuam iguais; somente a rota de projetos us
 - Uma pequena camada fixa contém o Canvas. Sua posição é aplicada por frame sem atualizações React. `pointer-events: none` mantém cliques, seleção de texto e rolagem nativa disponíveis.
 - Doze marcadores de layout posicionam o voo: abertura, capa/aeroportos/músicas/algoritmos de Grafos, três pontos do Banco de Dados, três pontos da Câmera Contadora e encerramento. `ResizeObserver`, resize e conclusão do carregamento de fontes recalculam as âncoras.
 - A curva depende da posição atual do scroll, de forma reversível. Interpolação exponencial amortece o movimento; a inclinação acompanha a velocidade. Rotores e flutuação continuam em repouso.
-- No celular o drone mede 92 px e usa uma faixa lateral reservada no conteúdo dos projetos. Imagem e texto ficam empilhados.
+- No celular o drone mede 92 px e alterna entre faixas laterais reservadas de 82 px. Imagem e texto ficam empilhados. Pontos de entrada e saída mantêm o drone ao lado do bloco durante a leitura; as travessias ficam nos intervalos ampliados entre os blocos, sem mudar a composição de desktop.
 - Com movimento reduzido, o drone fica estático em cada ponto de referência, sem rotores, flutuação, inclinação ou interpolação de voo. O Canvas renderiza sob demanda. Aba oculta pausa os loops; listeners e observadores são removidos ao desmontar.
 - O código 3D é carregado sob demanda e compartilha dependências com o avatar. Erro de carregamento/WebGL ou perda de contexto utiliza uma silhueta SVG estática; o conteúdo segue acessível.
 
 ## Validação
+
+### Ajustes de celular
+
+- As quatro setas dos botões da Home usam `ArrowUpRight.tsx`, com SVG de tamanho fixo, traço violeta e sem encolhimento no flex. Isso elimina diferenças de fonte/emoji entre celular e computador e preserva os destinos e rótulos dos links.
+- O CSS móvel deixou de colocar todos os marcadores na direita. Blocos com `.flight-left` reservam a faixa à esquerda e os demais à direita. `mobileBlockAnchors` usa os limites reais dos blocos para definir onde cada travessia pode acontecer.
+- A trajetória móvel segue a curva do scroll sem o atraso adicional de interpolação horizontal, evitando que o drone ainda esteja cruzando quando o próximo texto chegar. O amortecimento do desktop permanece igual, assim como o respeito a movimento reduzido e a comemoração final.
+- Build, lint e 23 testes passaram. O novo teste verifica zigue-zague, limites de tela e ausência de sobreposição nas áreas de leitura modeladas em 320, 360, 390, 414, 640 e 700 px, com duas alturas de viewport e parágrafos longos.
+- Conferência visual em navegador/celular real pendente: o inventário do Computer Use informou novamente que o host de acesso às abas está indisponível. Os testes matemáticos não substituem a avaliação visual no aparelho.
 
 ### Retorno ao projeto e repositórios
 

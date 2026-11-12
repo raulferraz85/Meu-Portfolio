@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { advanceDroneArrival, sampleDroneFlight } from '../src/lib/droneFlight.ts'
+import { advanceDroneArrival, mobileBlockAnchors, sampleDroneFlight } from '../src/lib/droneFlight.ts'
 
 const anchors = [
   { scroll: 0, x: 1050, y: 420 },
@@ -12,6 +12,43 @@ const anchors = [
   { scroll: 5100, x: 1030, y: 405 },
   { scroll: 6000, x: 1190, y: 470 },
 ]
+
+test('mobile flight zigzags between reading blocks while staying in bounds and outside text', () => {
+  for (const width of [320, 360, 390, 414, 640, 700]) {
+    for (const height of [568, 844]) {
+      const size = 92
+      const margin = width <= 640 ? 20 : 24
+      const lane = 82
+      const left = 50
+      const right = width - 50
+      // Real layout can grow substantially when paragraphs wrap on a phone.
+      const blocks = [
+        { top: 1000, bottom: 1900, x: right },
+        { top: 2124, bottom: 2824, x: left },
+        { top: 3048, bottom: 3948, x: right },
+      ]
+      const route = blocks.flatMap((block) => mobileBlockAnchors(block.top, block.bottom, block.x, height, size))
+      let minX = Infinity
+      let maxX = -Infinity
+      for (let scroll = route[0].scroll; scroll <= route.at(-1)!.scroll; scroll += 4) {
+        const point = sampleDroneFlight(route, scroll)
+        minX = Math.min(minX, point.x)
+        maxX = Math.max(maxX, point.x)
+        assert.ok(point.x - size / 2 >= 0 && point.x + size / 2 <= width)
+        const documentY = scroll + point.y
+        for (const block of blocks) {
+          if (documentY + size / 2 <= block.top || documentY - size / 2 >= block.bottom) continue
+          const textLeft = block.x === left ? margin + lane : margin
+          const textRight = block.x === right ? width - margin - lane : width - margin
+          assert.ok(point.x + size / 2 <= textLeft || point.x - size / 2 >= textRight, `overlap at ${width}px, scroll=${scroll}`)
+        }
+        assert.deepEqual(sampleDroneFlight(route, scroll), point, 'same path when scrolling back')
+      }
+      assert.ok(maxX - minX >= width - 101, 'must cross to both sides instead of staying on one rail')
+      for (const anchor of route) assert.deepEqual(sampleDroneFlight(route, anchor.scroll), { x: anchor.x, y: anchor.y })
+    }
+  }
+})
 
 test('celebration waits for settling, stays quiet at the end and fires again on a new arrival', () => {
   const state = { fired: false, settled: 0 }
