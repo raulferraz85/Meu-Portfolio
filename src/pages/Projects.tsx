@@ -3,6 +3,7 @@ import { GlassButton } from '../components/GlassButton'
 import { ProjectDrone } from '../components/projects/ProjectDrone'
 import { ProjectText } from '../components/projects/ProjectText'
 import { databaseProject } from '../data/databaseProject'
+import { cameraProject } from '../data/cameraProject'
 import { graphProject, projectsClosing } from '../data/projects'
 import './projects.css'
 
@@ -70,8 +71,28 @@ export function Projects() {
           </div>
         </div>
       </section>
-      <section className="projects-screen projects-empty projects-empty-two" data-flight-section aria-hidden="true">
-        <span className="flight-anchor flight-empty-two" data-flight-anchor data-flight-y="0.45" />
+      <section className="graph-project camera-project" data-flight-section aria-labelledby="camera-title">
+        <div className="container project-inner">
+          <h2 id="camera-title">{cameraProject.title}</h2>
+          <div className="graph-lead">
+            <figure className="graph-art-frame">
+              <img src={cameraProject.image} alt={cameraProject.imageAlt} width="1186" height="880" loading="lazy" />
+            </figure>
+            <p><ProjectText text={cameraProject.summary[0]} /></p>
+            <span className="flight-anchor flight-cover" data-flight-anchor data-flight-y="0.35" />
+          </div>
+          <div className="graph-detail graph-airports">
+            <p><ProjectText text={cameraProject.summary[1]} /></p>
+            <span className="flight-anchor flight-left" data-flight-anchor data-flight-y="0.5" />
+          </div>
+          <div className="graph-detail">
+            <p><ProjectText text={cameraProject.summary[2]} /></p>
+            <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
+          </div>
+          <div className="graph-more">
+            <GlassButton className="project-small-button" to={cameraProject.route}>Ver mais <span aria-hidden="true">↗</span></GlassButton>
+          </div>
+        </div>
       </section>
       <section className="projects-screen projects-closing" data-flight-section aria-label="Encerramento">
         <div className="container">

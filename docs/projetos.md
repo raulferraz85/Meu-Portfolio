@@ -4,7 +4,7 @@ Solicitação de 11/11/2026, implementada na aplicação React/TypeScript existe
 
 ## Composição
 
-`/projetos` mantém cinco seções: abertura com título, Projeto Grafos, Projeto Banco de Dados, um espaço vazio de tela inteira e encerramento. Os dois projetos crescem conforme o conteúdo; as seções de tela inteira usam `100svh`, com fallback `100vh`.
+`/projetos` mantém cinco seções: abertura com título, Projeto Grafos, Projeto Banco de Dados, Câmera Contadora e encerramento. Os três projetos crescem conforme o conteúdo; as seções de tela inteira usam `100svh`, com fallback `100vh`.
 
 A descrição está em `src/data/projects.ts`, com os quatro parágrafos exatamente como fornecidos, incluindo pontuação e espaços duplos. O CSS preserva esses espaços. Os títulos das redes recebem negrito sem alterar o texto. O encerramento foi atualizado posteriormente pelo usuário, com correções de ortografia e botão de retorno à Home.
 
@@ -17,13 +17,22 @@ O contêiner e o rodapé da Home continuam iguais; somente a rota de projetos us
 - Um único `ProjectDrone` permanece montado ao atravessar as cinco seções.
 - `DroneScene.tsx` usa React Three Fiber e Three.js já instalados: corpo grafite, quatro braços, rotores com anéis de proteção, lente frontal violeta e iluminação branca/azul/violeta. Não requer GLB ou imagens externas.
 - Uma pequena camada fixa contém o Canvas. Sua posição é aplicada por frame sem atualizações React. `pointer-events: none` mantém cliques, seleção de texto e rolagem nativa disponíveis.
-- Dez marcadores de layout posicionam o voo: abertura, capa/aeroportos/músicas/algoritmos de Grafos, três pontos do Banco de Dados, espaço vazio e encerramento. `ResizeObserver`, resize e conclusão do carregamento de fontes recalculam as âncoras.
+- Doze marcadores de layout posicionam o voo: abertura, capa/aeroportos/músicas/algoritmos de Grafos, três pontos do Banco de Dados, três pontos da Câmera Contadora e encerramento. `ResizeObserver`, resize e conclusão do carregamento de fontes recalculam as âncoras.
 - A curva depende da posição atual do scroll, de forma reversível. Interpolação exponencial amortece o movimento; a inclinação acompanha a velocidade. Rotores e flutuação continuam em repouso.
-- No celular o drone mede 92 px e usa uma faixa lateral reservada no conteúdo do projeto. Imagem e texto ficam empilhados. Os espaços futuros não têm mensagens, números, cards ou imagens.
+- No celular o drone mede 92 px e usa uma faixa lateral reservada no conteúdo dos projetos. Imagem e texto ficam empilhados.
 - Com movimento reduzido, o drone fica estático em cada ponto de referência, sem rotores, flutuação, inclinação ou interpolação de voo. O Canvas renderiza sob demanda. Aba oculta pausa os loops; listeners e observadores são removidos ao desmontar.
 - O código 3D é carregado sob demanda e compartilha dependências com o avatar. Erro de carregamento/WebGL ou perda de contexto utiliza uma silhueta SVG estática; o conteúdo segue acessível.
 
 ## Validação
+
+### Câmera Contadora
+
+- O último espaço reservado, após Banco de Dados, recebeu a Câmera Contadora com `public/images/projetos/camera_contadora.jfif` e os três parágrafos resumidos fornecidos pelo usuário.
+- “Ver mais” abre `/projetos/camera-contadora`, com o título “Sistema IoT de contagem automática de ovos em ovitrampas”, introdução e sete seções, totalizando dezoito parágrafos completos. O formatador compartilhado preserva negritos, itálicos nos nomes científicos e código nos parâmetros de treinamento.
+- O vídeo usa `public/camera_contadora.mp4` (53,6 segundos, 3.984.236 bytes), com moldura, controles nativos, reprodução inline e sem autoplay. O aviso fornecido sobre o uso de imagens do dataset é exibido literalmente abaixo do player, com título visível e associação acessível via `aria-describedby`.
+- O aviso integra a página; o arquivo MP4 original permanece sem alterações. Os projetos anteriores reutilizam o mesmo player sem esse aviso opcional.
+- Build, lint e 20 testes passaram. Renderização React no servidor validou a ordem dos três projetos, cinco seções, doze âncoras, os dezoito parágrafos completos e a associação do aviso ao vídeo. As descrições e os vídeos de Grafos e Banco de Dados também foram conferidos nessa renderização.
+- A conferência visual e a reprodução no navegador continuam pendentes, conforme a limitação registrada nesta sessão.
 
 ### Projeto Banco de Dados
 

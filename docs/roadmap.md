@@ -115,7 +115,13 @@ Todas as seções funcionais e com conteúdo confirmado.
 
 ## Etapa 5 — Projetos
 
-Status: Em andamento — experiência de cinco seções, Projeto Grafos e Projeto Banco de Dados implementados; conferência visual pendente.
+Status: Em andamento — experiência de cinco seções com Grafos, Banco de Dados e Câmera Contadora implementada; conferência visual pendente.
+
+Adição da Câmera Contadora:
+- Último espaço reservado preenchido após Banco de Dados, com arte e três parágrafos resumidos fornecidos pelo usuário.
+- Rota `/projetos/camera-contadora` com introdução, sete seções e vídeo de 53,6 segundos. Aviso literal sobre imagens do dataset exibido abaixo do player e associado por `aria-describedby`.
+- Formatador compartilhado ampliado para itálicos e código, preservando os conteúdos anteriores. Drone e encerramento mantidos, com doze âncoras reais de layout.
+- Build, lint e 20 testes passaram; renderização React validou os três projetos e as respectivas rotas. Conferência visual e reprodução no navegador pendentes.
 
 Adição do Projeto Banco de Dados:
 - Primeiro espaço reservado após Grafos preenchido com a arte e os três parágrafos resumidos fornecidos pelo usuário.

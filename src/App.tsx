@@ -5,11 +5,16 @@ import { Home } from './pages/Home'
 import { Projects } from './pages/Projects'
 import { GraphProject } from './pages/GraphProject'
 import { DatabaseProject } from './pages/DatabaseProject'
+import { CameraProject } from './pages/CameraProject'
 
 export function App() {
   const { pathname } = useLocation()
   useEffect(() => {
-    document.title = `${pathname === '/' ? 'Início' : pathname === '/projetos' ? 'Projetos' : pathname === '/projetos/grafos' ? 'Projeto Grafos' : pathname === '/projetos/banco-de-dados' ? 'Projeto Banco de Dados' : 'Página não encontrada'} — Raul Ferraz`
+    const titles: Record<string, string> = {
+      '/': 'Início', '/projetos': 'Projetos', '/projetos/grafos': 'Projeto Grafos',
+      '/projetos/banco-de-dados': 'Projeto Banco de Dados', '/projetos/camera-contadora': 'Câmera Contadora',
+    }
+    document.title = `${titles[pathname] ?? 'Página não encontrada'} — Raul Ferraz`
     document.getElementById('main-content')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }, [pathname])
@@ -23,6 +28,7 @@ export function App() {
           <Route path="/projetos" element={<Projects />} />
           <Route path="/projetos/grafos" element={<GraphProject />} />
           <Route path="/projetos/banco-de-dados" element={<DatabaseProject />} />
+          <Route path="/projetos/camera-contadora" element={<CameraProject />} />
           <Route path="*" element={<section className="placeholder-page"><h1>Página não encontrada</h1><GlassButton to="/">Voltar ao início</GlassButton></section>} />
         </Routes>
       </main>
