@@ -17,14 +17,14 @@ const loader = new GLTFLoader().register(() => ({
 }))
 const { scene } = await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
 
-test('new active GLB has a usable rig, excludes the static HD duplicate and enforces a closed mouth', async () => {
+test('optimized active GLB preserves the rig and facial targets without the static HD duplicate', async () => {
   const activeBytes = await readFile(new URL(`../public${AVATAR_CONFIG.modelUrl}`, import.meta.url))
   const active = await loader.parseAsync(activeBytes.buffer.slice(activeBytes.byteOffset, activeBytes.byteOffset + activeBytes.byteLength), '')
   const model = createAvatarModel(active.scene, AVATAR_CONFIG.mouthAnimation)
   assert.equal(model.rig.rigged, true)
   assert.equal(model.rig.faces.length, 2)
   assert.equal(model.object.getObjectByName('Face_HD'), undefined)
-  assert.ok(active.scene.getObjectByName('Face_HD'), 'cached source remains intact')
+  assert.equal(active.scene.getObjectByName('Face_HD'), undefined, 'HD geometry is also excluded from the download')
   assert.equal(model.object.getObjectByName('Eye_L'), undefined)
   assert.equal(model.object.getObjectByName('Eye_R'), undefined)
   assert.ok(Number.isFinite(model.scale) && model.scale > 0)
@@ -36,6 +36,7 @@ test('new active GLB has a usable rig, excludes the static HD duplicate and enfo
     assert.equal(face.morphTargetInfluences![face.morphTargetDictionary!.piscar], 1)
     assert.equal(face.morphTargetInfluences![face.morphTargetDictionary!.respirar], 0.7)
   }
+  for (const face of createAvatarRig(active.scene).faces) assert.ok(face.morphTargetInfluences!.every((value) => value === 0), 'cached source remains neutral')
 })
 
 test('previous GLB remains identical to the supplied Blender export with both facial primitives', async () => {

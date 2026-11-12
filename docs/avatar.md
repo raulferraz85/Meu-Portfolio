@@ -54,12 +54,18 @@ Equilibrar:
 
 Em 06/11/2026, o usuário solicitou substituir a implementação pré-renderizada por um avatar GLB interativo com Three.js, React Three Fiber e Drei. Esta decisão substitui a restrição anterior a Three.js.
 
-- Modelo em teste: `public/models/sem_globo.glb`, acessível por `/models/sem_globo.glb`, selecionado em `src/lib/avatarConfig.ts`.
+- Modelo ativo: `public/models/sem_globo-web.glb`, acessível por `/models/sem_globo-web.glb`, selecionado em `src/lib/avatarConfig.ts`.
 - Modelo anterior preservado: `public/models/raul-avatar.glb`, idêntico a `src/components/home/personagem.glb`. Nenhum GLB foi modificado nesta troca.
 - Retrato aprovado em `public/assets/avatar/` continua como fallback durante carregamento, erro do modelo, indisponibilidade de WebGL ou perda de contexto.
 - O Canvas é transparente e conserva a área e o layout da Home.
 
 ### Teste do modelo sem globos e boca fechada
+
+Atualização para publicação: a versão web tem 13.584.404 bytes, contra 138.172.836 bytes do export original (131,77 MiB, acima do limite do GitHub). `scripts/optimize-avatar.mjs` remove apenas a malha estática `Face_HD`, já descartada pela cena, e os buffers sem uso. Não há simplificação, quantização, alteração de texturas ou reamostragem de animações. Os dados preservados são copiados byte a byte.
+
+O original continua em `.push-repair-20261111.local/original-models/sem_globo.glb`; o caminho original em `public/models/sem_globo.glb` foi adicionado ao `.gitignore` para evitar uma nova inclusão acidental. O original fica fora de `public/` para não entrar no build local. A branch `backup/push-glb-20261111-5914d5e` preserva os dois commits anteriores à limpeza; ela é apenas local e não deve ser enviada ao GitHub.
+
+Foram comparados original e otimizado com o GLTFLoader real: vértices, índices, normais, UVs, pesos, deltas de morphs, materiais, transformações de repouso, enquadramento e poses animadas são idênticos na parte efetivamente renderizada. Os testes do modelo ativo agora exigem ausência da cópia HD também no download. O relato abaixo descreve o arquivo original usado durante o teste inicial.
 
 - O usuário pediu experimentar o novo modelo e poderá solicitar a volta ao anterior. A configuração centraliza `modelUrl`, `previousModelUrl` e `mouthAnimation` para uma reversão limitada ao avatar, sem desfazer outras alterações do site.
 - `sem_globo.glb` tem 138.172.836 bytes. Inclui `Face_HD` estática (1.883.322 triângulos), além de `Face` com skin e duas primitivas (pele e interior da boca). A cópia estática é removida apenas do clone utilizado na cena, antes do cálculo de limites; o arquivo original e o cache do GLTF ficam intactos.
