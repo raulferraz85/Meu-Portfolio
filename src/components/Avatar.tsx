@@ -30,6 +30,12 @@ export function Avatar() {
           <Avatar3D fallback={<AvatarFallback />} />
         </Suspense>
       </AvatarErrorBoundary>
+      <span className="avatar-note">
+        <span>Interativo<br />animado no Blender</span>
+        <svg viewBox="0 0 64 40" fill="none" aria-hidden="true">
+          <path d="M4 34C27 36 45 28 51 8M42 13L51 8L54 19" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </span>
       <span className="stage-label" aria-hidden="true">RAUL FERRAZ / PORTFÓLIO</span>
     </div>
   )

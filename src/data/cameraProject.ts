@@ -3,6 +3,7 @@ export const cameraProject = {
   title: 'Câmera Contadora',
   detailTitle: 'Sistema IoT de contagem automática de ovos em ovitrampas',
   route: '/projetos/camera-contadora',
+  github: 'https://github.com/IgorACNC/camera_contadora',
   image: '/images/projetos/camera_contadora.jfif',
   imageAlt: 'Ilustração de uma ESP32-CAM conectada a uma rede neural, com marcações de detecção de ovos.',
   video: '/camera_contadora.mp4',

@@ -17,6 +17,7 @@
 .graph-case-copy section { margin-top: 56px; }
 .graph-case-copy h2 { margin: 0 0 24px; font: 500 clamp(25px, 3vw, 34px)/1.3 var(--font-display); letter-spacing: -0.025em; }
 .graph-case .project-small-button { width: fit-content; max-width: 100%; }
+.project-case-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; padding-top: 24px; border-top: 1px solid #ffffff12; }
 @media (max-width: 640px) {
   .graph-case-header { margin-block: 36px; }
   .graph-case-copy p { font-size: 15px; line-height: 1.85; }

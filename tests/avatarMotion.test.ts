@@ -1,10 +1,28 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { createAvatarMotion, stepAvatarMotion, triggerAvatarReaction } from '../src/lib/avatarMotion.ts'
+import { AVATAR_CONFIG } from '../src/lib/avatarConfig.ts'
 
 const options = { reducedMotion: false, finePointer: true, rigged: true, random: () => 0.5 }
 const neutral = { x: 0, y: 0, active: false }
 const radians = (degrees: number) => degrees * Math.PI / 180
+
+test('active avatar keeps lips and cheeks neutral throughout repeated breaths while still blinking', () => {
+  assert.equal(AVATAR_CONFIG.mouthAnimation, false)
+  const state = createAvatarMotion(() => 0)
+  let breath = 0
+  let blink = 0
+  for (let frame = 0; frame < 1200; frame++) {
+    if (frame % 240 === 0) triggerAvatarReaction(state)
+    stepAvatarMotion(state, neutral, 1 / 60, { ...options, mouthAnimation: AVATAR_CONFIG.mouthAnimation })
+    assert.equal(state.morphs.boca_sopro, 0)
+    assert.equal(state.morphs.bochechas, 0)
+    breath = Math.max(breath, state.morphs.respirar)
+    blink = Math.max(blink, state.morphs.piscar)
+  }
+  assert.ok(breath > 0.7)
+  assert.ok(blink > 0.95)
+})
 
 test('extreme pointer inputs stay inside rigged and unrigged angle limits', () => {
   for (const rigged of [true, false]) {

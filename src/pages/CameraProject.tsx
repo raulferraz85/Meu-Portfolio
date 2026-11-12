@@ -10,6 +10,8 @@ export function CameraProject() {
       video={cameraProject.video}
       videoCaption="Demonstração da contagem automática de ovos em ovitrampas"
       videoNotice={cameraProject.videoNotice}
+      returnId="projeto-camera-contadora"
+      github={cameraProject.github}
     >
       <p><ProjectText text={cameraProject.introduction} /></p>
       {cameraProject.sections.map((section) => (

@@ -25,6 +25,14 @@ O contêiner e o rodapé da Home continuam iguais; somente a rota de projetos us
 
 ## Validação
 
+### Retorno ao projeto e repositórios
+
+- Cada “Ver mais” captura a posição atual da rolagem e o identificador do projeto no estado da navegação. Os detalhes têm “Voltar aos projetos” no topo e após o conteúdo completo, com GitHub ao lado do retorno inferior.
+- O retorno usa uma âncora própria de Grafos, Banco de Dados ou Câmera Contadora. Quando existe uma posição salva válida para aquele projeto, a página restaura esse ponto exato; em acesso direto aos detalhes, posiciona o visitante no início do projeto correspondente. O foco acompanha a seção restaurada.
+- `ProjectMoreLink.tsx` preserva o comportamento nativo de abrir em nova aba com teclas modificadoras. `projectNavigation.ts` rejeita posições inválidas e estados pertencentes a outro projeto.
+- Repositórios adicionados conforme fornecidos pelo usuário: `https://github.com/IgorACNC/camera_contadora` e `https://github.com/rafaferraz05/Bd-bar`. Links externos abrem em nova aba com `noopener noreferrer`.
+- Build, lint e os 20 testes existentes passaram. Renderização React conferiu os dois retornos em cada página, as âncoras e os links GitHub; validação do estado conferiu posições salvas e entradas inválidas. A interação de rolagem e a aparência no navegador ainda precisam de conferência visual.
+
 ### Câmera Contadora
 
 - O último espaço reservado, após Banco de Dados, recebeu a Câmera Contadora com `public/images/projetos/camera_contadora.jfif` e os três parágrafos resumidos fornecidos pelo usuário.

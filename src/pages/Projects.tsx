@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { GlassButton } from '../components/GlassButton'
 import { ProjectDrone } from '../components/projects/ProjectDrone'
+import { ProjectMoreLink } from '../components/projects/ProjectMoreLink'
 import { ProjectText } from '../components/projects/ProjectText'
 import { databaseProject } from '../data/databaseProject'
 import { cameraProject } from '../data/cameraProject'
@@ -20,7 +21,7 @@ export function Projects() {
         <span className="flight-anchor flight-opening" data-flight-anchor data-flight-y="0.48" data-flight-mobile-y="0.63" />
       </section>
 
-      <section className="graph-project" data-flight-section aria-labelledby="graph-title">
+      <section id="projeto-grafos" tabIndex={-1} className="graph-project" data-flight-section aria-labelledby="graph-title">
         <div className="container project-inner">
           <h2 id="graph-title">{graphProject.title}</h2>
           <div className="graph-lead">
@@ -43,12 +44,12 @@ export function Projects() {
             <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.48" />
           </div>
           <div className="graph-more">
-            <GlassButton className="project-small-button" to="/projetos/grafos">Ver mais <span aria-hidden="true">↗</span></GlassButton>
+            <ProjectMoreLink to="/projetos/grafos" projectId="projeto-grafos" />
           </div>
         </div>
       </section>
 
-      <section className="graph-project database-project" data-flight-section aria-labelledby="database-title">
+      <section id="projeto-banco-de-dados" tabIndex={-1} className="graph-project database-project" data-flight-section aria-labelledby="database-title">
         <div className="container project-inner">
           <h2 id="database-title">{databaseProject.title}</h2>
           <div className="graph-lead">
@@ -67,11 +68,11 @@ export function Projects() {
             <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
           </div>
           <div className="graph-more">
-            <GlassButton className="project-small-button" to={databaseProject.route}>Ver mais <span aria-hidden="true">↗</span></GlassButton>
+            <ProjectMoreLink to={databaseProject.route} projectId="projeto-banco-de-dados" />
           </div>
         </div>
       </section>
-      <section className="graph-project camera-project" data-flight-section aria-labelledby="camera-title">
+      <section id="projeto-camera-contadora" tabIndex={-1} className="graph-project camera-project" data-flight-section aria-labelledby="camera-title">
         <div className="container project-inner">
           <h2 id="camera-title">{cameraProject.title}</h2>
           <div className="graph-lead">
@@ -90,7 +91,7 @@ export function Projects() {
             <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
           </div>
           <div className="graph-more">
-            <GlassButton className="project-small-button" to={cameraProject.route}>Ver mais <span aria-hidden="true">↗</span></GlassButton>
+            <ProjectMoreLink to={cameraProject.route} projectId="projeto-camera-contadora" />
           </div>
         </div>
       </section>

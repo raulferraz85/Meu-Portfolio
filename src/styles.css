@@ -38,6 +38,8 @@ main:focus { outline: none; }
 .avatar-monogram span { color: var(--color-accent); }
 .avatar-caption { color: var(--color-muted); font-size: 12px; }
 .stage-label { position: absolute; bottom: 1%; left: 50%; transform: translateX(-50%); white-space: nowrap; font-family: var(--font-mono); font-size: 9px; letter-spacing: 2px; color: var(--color-muted); pointer-events: none; }
+.avatar-note { position: absolute; z-index: 2; bottom: 9%; left: 0; display: flex; align-items: center; gap: 6px; color: var(--color-muted); font-family: var(--font-mono); font-size: 10px; line-height: 1.65; pointer-events: none; }
+.avatar-note svg { width: 46px; height: 32px; color: var(--color-accent); }
 .eyebrow { font-family: var(--font-mono); color: var(--color-muted); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
 .hero-copy .eyebrow { display: flex; align-items: center; gap: 12px; margin: 0 0 22px; }
 .hero-copy .eyebrow span { width: 6px; height: 6px; border-radius: 50%; background: var(--color-accent); }

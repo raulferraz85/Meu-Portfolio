@@ -54,12 +54,23 @@ Equilibrar:
 
 Em 06/11/2026, o usuário solicitou substituir a implementação pré-renderizada por um avatar GLB interativo com Three.js, React Three Fiber e Drei. Esta decisão substitui a restrição anterior a Three.js.
 
-- Modelo servido: `public/models/raul-avatar.glb`, acessível por `/models/raul-avatar.glb`.
-- Fonte atual fornecida pelo usuário: `src/components/home/personagem.glb`. A cópia servida é idêntica e o original não é editado pelo código.
+- Modelo em teste: `public/models/sem_globo.glb`, acessível por `/models/sem_globo.glb`, selecionado em `src/lib/avatarConfig.ts`.
+- Modelo anterior preservado: `public/models/raul-avatar.glb`, idêntico a `src/components/home/personagem.glb`. Nenhum GLB foi modificado nesta troca.
 - Retrato aprovado em `public/assets/avatar/` continua como fallback durante carregamento, erro do modelo, indisponibilidade de WebGL ou perda de contexto.
 - O Canvas é transparente e conserva a área e o layout da Home.
 
-### Inspeção do recurso fornecido
+### Teste do modelo sem globos e boca fechada
+
+- O usuário pediu experimentar o novo modelo e poderá solicitar a volta ao anterior. A configuração centraliza `modelUrl`, `previousModelUrl` e `mouthAnimation` para uma reversão limitada ao avatar, sem desfazer outras alterações do site.
+- `sem_globo.glb` tem 138.172.836 bytes. Inclui `Face_HD` estática (1.883.322 triângulos), além de `Face` com skin e duas primitivas (pele e interior da boca). A cópia estática é removida apenas do clone utilizado na cena, antes do cálculo de limites; o arquivo original e o cache do GLTF ficam intactos.
+- Os ossos `Spine`, `Neck` e `Head` e as cinco shape keys permanecem disponíveis no rosto com skin. `Eye_L` e `Eye_R` estão ausentes, portanto não há rotação independente dos olhos neste modelo; a cabeça e o pescoço continuam seguindo o ponteiro/toque.
+- `mouthAnimation: false` mantém `boca_sopro` e `bochechas` em zero tanto no cálculo da animação quanto na aplicação ao rig. Piscadas, respiração corporal e narinas continuam ativas. A descrição acessível informa apenas respiração suave.
+- O tamanho do download continua 138,17 MB, mesmo sem desenhar a malha HD. O teste não inclui otimização ou reexportação do arquivo fornecido.
+- Build, lint e 22 testes passaram. O teste do GLTFLoader real confirmou rig, duas malhas faciais, exclusão da cópia HD e boca fechada mesmo recebendo influências de sopro não nulas. Os testes também preservam a compatibilidade do modelo anterior.
+- O novo GLB no build é idêntico ao fornecido por SHA-256. Conferência visual e desempenho em celular continuam pendentes para avaliação do usuário.
+- Para reverter somente a escolha do modelo, definir `modelUrl: '/models/raul-avatar.glb'` em `avatarConfig.ts`. A boca continuará fechada; a antiga animação de sopro só retorna se `mouthAnimation` também for alterado explicitamente para `true`.
+
+### Inspeção do modelo anterior
 
 - Em 11/11/2026, o usuário forneceu um novo GLB editado no Blender e autorizou a integração dos seus controles. Esta versão substitui as limitações do modelo anterior, que não tinha morph targets.
 - GLB 2.0, 7.368.516 bytes, sem recursos externos ou compressão Draco/Meshopt.
@@ -70,7 +81,7 @@ Em 06/11/2026, o usuário solicitou substituir a implementação pré-renderizad
 - Personagem de frente para +Z, +Y para cima. Pitch local positivo olha para baixo; yaw positivo olha para a direita da tela. `Eye_L` fica à esquerda da tela.
 - Quaternions de repouso de cada osso e olho são capturados após clonar o GLTF. Cada frame aplica `repouso × offset local`, sem acumular rotações ou modificar o recurso em cache.
 
-## 7. Animações e limitações
+## 7. Animações e limitações do modelo anterior (referência)
 
 - Acompanhamento procedural limitado a ±30° de yaw total e ±18° de pitch. O yaw é distribuído em Spine 10%, Neck 36%, Head 54%, evitando exigir todo o giro da nuca. Pitch/roll usam Neck 40%, Head 60%.
 - Olhos independentes, com resposta mais rápida que a cabeça, limitados a ±12° horizontal e ±8° vertical, dentro dos limites seguros de ±20°/±12° informados no guia.

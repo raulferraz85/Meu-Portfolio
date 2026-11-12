@@ -14,11 +14,12 @@ No PowerShell com execução de scripts restrita, usar `npm.cmd` no lugar de `np
 ## Escopo atual
 
 - Home em `/`, sem barra de navegação, com Hero responsivo e botões glass.
+- Avatar identificado por uma legenda discreta “Interativo / animado no Blender” e uma pequena seta, sem interceptar a interação com o modelo.
 - Apresentação atualizada, acesso a projetos e, abaixo, links discretos “WhatsApp” e “Ver currículo”, ambos em nova aba. Os links menores podem quebrar linha em telas estreitas.
 - Tipografia local: Space Grotesk, Inter e JetBrains Mono.
 - `/projetos` apresenta cinco seções: abertura, Projeto Grafos, Projeto Banco de Dados, Câmera Contadora e encerramento. Os três projetos têm arte, descrição e “Ver mais” com conteúdo completo e screencast. Um único drone 3D acompanha a rolagem nativa com percurso medido a partir do conteúdo.
 - Conteúdo confirmado centralizado em `src/data/profile.ts`.
-- Avatar GLB com olhos e cabeça acompanhando o cursor, piscadas a cada 5 ± 0,8 segundos e respiração pelo nariz/expiração pela boca ao clicar, tocar ou usar Enter/Espaço. O retrato aprovado permanece como fallback. Ver `docs/avatar.md` para controles e limitações do modelo.
+- Avatar GLB com cabeça acompanhando o cursor, piscadas a cada 5 ± 0,8 segundos e respiração com boca fechada ao clicar, tocar ou usar Enter/Espaço. O retrato aprovado permanece como fallback. Ver `docs/avatar.md` para controles e limitações do modelo.
 - Toque direciona o olhar enquanto o dedo está sobre o avatar, sem bloquear rolagem vertical. Preferência por movimento reduzido e pausa quando oculto/fora da tela.
 - As seções pessoais completas pertencem à Etapa 4. Animações de interface com Motion permanecem na Etapa 3.
 
@@ -26,9 +27,11 @@ No PowerShell com execução de scripts restrita, usar `npm.cmd` no lugar de `np
 
 Implementação em `src/components/home/Avatar3D.tsx` e `AvatarScene.tsx`, interação em `src/hooks/useAvatarInteraction.ts`, cálculo de movimento em `src/lib/avatarMotion.ts` e aplicação ao rig em `src/lib/avatarRig.ts`.
 
-O modelo de 7,37 MB servido em `public/models/raul-avatar.glb` é uma cópia idêntica do novo `src/components/home/personagem.glb`, fornecido em 11/11/2026. Usa `Spine`, `Neck`, `Head`, `Eye_L` e `Eye_R`, preservando seus quaternions de repouso. As shape keys `piscar`, `respirar`, `boca_sopro`, `bochechas` e `narinas` são aplicadas tanto na pele quanto no interior da boca.
+O modelo em teste é `public/models/sem_globo.glb` (138,17 MB), selecionado em `src/lib/avatarConfig.ts`. O anterior, `public/models/raul-avatar.glb` (7,37 MB), permanece intacto. Para voltar ao anterior, basta trocar `modelUrl` na configuração; `mouthAnimation: false` mantém a boca fechada em ambos.
 
-A piscada dura 140 ms. A respiração acionada dura 3,2 s: inspiração de 1,05 s, pausa curta, expiração e fechamento suave dos lábios. Cliques repetidos durante o ciclo são ignorados. Em repouso, a respiração tem amplitude muito discreta; o busto não recebe escala ou deslocamento artificial.
+A piscada dura 140 ms e a respiração acionada dura 3,2 s, com `boca_sopro` e `bochechas` bloqueadas em zero. Cliques repetidos durante o ciclo são ignorados. O arquivo novo não tem olhos independentes; o olhar é conduzido pela cabeça/pescoço. A cópia auxiliar estática `Face_HD` é excluída da cena clonada e do enquadramento, sem editar o GLB. Isso evita a sobreposição, mas não reduz o download de 138,17 MB.
+
+Build, lint e 22 testes passaram após esta troca, incluindo leitura do novo GLB e bloqueio da boca nas duas malhas. A aparência e o desempenho ainda precisam de avaliação no navegador pelo usuário.
 
 Os testes de movimento podem ser executados com:
 

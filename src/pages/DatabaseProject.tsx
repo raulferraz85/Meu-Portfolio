@@ -9,6 +9,8 @@ export function DatabaseProject() {
       image={databaseProject.image}
       video={databaseProject.video}
       videoCaption="Demonstração do projeto de banco de dados"
+      returnId="projeto-banco-de-dados"
+      github={databaseProject.github}
     >
       {databaseProject.description.map((text) => <p key={text}><ProjectText text={text} /></p>)}
     </ProjectCaseStudy>

@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router'
 import { GlassButton } from '../GlassButton'
+import { readProjectReturn } from '../../lib/projectNavigation'
 import '../../pages/graphProject.css'
 
 interface ProjectCaseStudyProps {
@@ -8,13 +10,18 @@ interface ProjectCaseStudyProps {
   video: string
   videoCaption: string
   videoNotice?: string
+  returnId: string
+  github?: string
   children: ReactNode
 }
 
-export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotice, children }: ProjectCaseStudyProps) {
+export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotice, returnId, github, children }: ProjectCaseStudyProps) {
+  const { state } = useLocation()
+  const returnState = readProjectReturn(state, returnId)
+  const returnTo = `/projetos#${returnId}`
   return (
     <article className="graph-case" aria-labelledby="project-case-title">
-      <GlassButton className="project-small-button" to="/projetos"><span aria-hidden="true">←</span> Voltar aos projetos</GlassButton>
+      <GlassButton className="project-small-button" to={returnTo} state={returnState}><span aria-hidden="true">←</span> Voltar aos projetos</GlassButton>
       <header className="graph-case-header">
         <h1 id="project-case-title">{title}</h1>
       </header>
@@ -36,7 +43,13 @@ export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotic
           </aside>
         )}
       </figure>
-      <div className="graph-case-copy">{children}</div>
+      <div className="graph-case-copy">
+        {children}
+        <footer className="project-case-actions">
+          {github && <GlassButton className="project-small-button" href={github} target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></GlassButton>}
+          <GlassButton className="project-small-button" to={returnTo} state={returnState}><span aria-hidden="true">←</span> Voltar aos projetos</GlassButton>
+        </footer>
+      </div>
     </article>
   )
 }

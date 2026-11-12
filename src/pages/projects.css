@@ -8,7 +8,7 @@
 .drone-fallback { display: block; width: 100%; height: 100%; }
 .flight-anchor { position: absolute; display: block; width: 1px; height: 1px; pointer-events: none; }
 .flight-opening { left: 76%; top: 48%; }
-.graph-project { position: relative; padding-block: clamp(72px, 10vw, 144px); background: radial-gradient(ellipse at 5% 35%, #6daaf709, transparent 40%); }
+.graph-project { position: relative; scroll-margin-top: 24px; padding-block: clamp(72px, 10vw, 144px); background: radial-gradient(ellipse at 5% 35%, #6daaf709, transparent 40%); }
 .database-project { background: radial-gradient(ellipse at 90% 35%, #8b7cf60d, transparent 45%); }
 .camera-project { background: radial-gradient(ellipse at 8% 40%, #6daaf70c, transparent 45%); }
 .graph-project h2 { margin: 0 0 56px; font: 500 clamp(44px, 6vw, 80px)/1.08 var(--font-display); letter-spacing: -0.05em; }

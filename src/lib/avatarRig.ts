@@ -4,7 +4,7 @@ import { AVATAR_MORPHS } from './avatarMotion.ts'
 import type { AvatarMotionState } from './avatarMotion.ts'
 
 /** Bind only to the documented controls, preserving every local rest rotation. */
-export function createAvatarRig(object: Object3D) {
+export function createAvatarRig(object: Object3D, mouthAnimation = true) {
   const joint = (name: string, pitch: number, yaw: number, roll: number) => {
     const node = object.getObjectByName(name)
     return node ? { node, rest: node.quaternion.clone(), pitch, yaw, roll } : null
@@ -38,7 +38,7 @@ export function createAvatarRig(object: Object3D) {
       for (const mesh of faces) {
         for (const name of AVATAR_MORPHS) {
           const index = mesh.morphTargetDictionary![name]
-          if (index !== undefined) mesh.morphTargetInfluences![index] = motion.morphs[name]
+          if (index !== undefined) mesh.morphTargetInfluences![index] = !mouthAnimation && (name === 'boca_sopro' || name === 'bochechas') ? 0 : motion.morphs[name]
         }
       }
     },

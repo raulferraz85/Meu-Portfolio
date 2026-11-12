@@ -25,6 +25,7 @@ export interface AvatarMotionOptions {
   reducedMotion: boolean
   finePointer: boolean
   rigged: boolean
+  mouthAnimation?: boolean
   /** Allows deterministic timing in tests; production uses Math.random. */
   random?: () => number
 }
@@ -101,8 +102,8 @@ export function stepAvatarMotion(
   // Small cheek/nostril amplitudes suit the initial sculpted shape keys.
   state.morphs.respirar = breath * 0.78 + (1 - Math.cos(state.time * 1.4)) * 0.025 * (1 - envelope)
   state.morphs.narinas = t === null ? 0 : 0.4 * smoothstep(0, 0.35, t) * (1 - smoothstep(1.05, 1.5, t))
-  state.morphs.boca_sopro = t === null ? 0 : 0.8 * smoothstep(1.1, 1.5, t) * (1 - smoothstep(2.65, reactionDuration, t))
-  state.morphs.bochechas = t === null ? 0 : 0.2 * smoothstep(1.23, 1.5, t) * (1 - smoothstep(1.65, 2.7, t))
+  state.morphs.boca_sopro = t === null || options.mouthAnimation === false ? 0 : 0.8 * smoothstep(1.1, 1.5, t) * (1 - smoothstep(2.65, reactionDuration, t))
+  state.morphs.bochechas = t === null || options.mouthAnimation === false ? 0 : 0.2 * smoothstep(1.23, 1.5, t) * (1 - smoothstep(1.65, 2.7, t))
 
   // Touch targets are only active while a finger is interacting with the avatar.
   const following = target.active

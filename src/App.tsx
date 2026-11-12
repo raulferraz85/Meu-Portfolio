@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router'
 import { GlassButton } from './components/GlassButton'
 import { Home } from './pages/Home'
@@ -6,18 +6,33 @@ import { Projects } from './pages/Projects'
 import { GraphProject } from './pages/GraphProject'
 import { DatabaseProject } from './pages/DatabaseProject'
 import { CameraProject } from './pages/CameraProject'
+import { readProjectReturn } from './lib/projectNavigation'
 
 export function App() {
-  const { pathname } = useLocation()
+  const { pathname, hash, state, key } = useLocation()
   useEffect(() => {
     const titles: Record<string, string> = {
       '/': 'Início', '/projetos': 'Projetos', '/projetos/grafos': 'Projeto Grafos',
       '/projetos/banco-de-dados': 'Projeto Banco de Dados', '/projetos/camera-contadora': 'Câmera Contadora',
     }
     document.title = `${titles[pathname] ?? 'Página não encontrada'} — Raul Ferraz`
+  }, [pathname])
+
+  useLayoutEffect(() => {
+    if (pathname === '/projetos' && hash) {
+      const id = hash.slice(1)
+      const section = document.getElementById(id)
+      if (section) {
+        section.focus({ preventScroll: true })
+        const saved = readProjectReturn(state, id)
+        if (saved) window.scrollTo(0, saved.projectReturn.y)
+        else section.scrollIntoView({ block: 'start' })
+        return
+      }
+    }
     document.getElementById('main-content')?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
-  }, [pathname])
+  }, [pathname, hash, state, key])
 
   return (
     <>

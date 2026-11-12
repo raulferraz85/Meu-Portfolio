@@ -4,6 +4,7 @@ export const databaseProject = {
   image: '/images/projetos/banco_de_dados.jfif',
   imageAlt: 'Blocos de dados conectados, com chaves e gráficos em tons de violeta, rosa e azul.',
   route: '/projetos/banco-de-dados',
+  github: 'https://github.com/rafaferraz05/Bd-bar',
   video: '/video_banco.mp4',
   summary: [
     'Desenvolvi em grupo este projeto acadêmico focado em **bancos de dados relacionais**, passando pela criação dos modelos conceitual, lógico e físico até a integração com uma interface web para facilitar a consulta e o gerenciamento das informações.',

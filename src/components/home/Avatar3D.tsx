@@ -20,7 +20,7 @@ export default function Avatar3D({ fallback }: { fallback: ReactNode }) {
       className={`avatar-interactive${interactive ? ' is-ready' : ''}`}
       role={interactive ? 'button' : 'img'}
       tabIndex={interactive ? 0 : undefined}
-      aria-label={interactive ? 'Avatar 3D de Raul Ferraz. Clique, toque ou pressione Enter ou Espaço para inspirar pelo nariz e soprar pela boca.' : 'Avatar 3D de Raul Ferraz'}
+      aria-label={interactive ? 'Avatar 3D de Raul Ferraz. Clique, toque ou pressione Enter ou Espaço para respirar suavemente.' : 'Avatar 3D de Raul Ferraz'}
       onPointerDown={onPointerMove}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerEnd}

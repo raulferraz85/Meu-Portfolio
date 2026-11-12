@@ -6,8 +6,10 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js'
 import { createAvatarMotion } from '../src/lib/avatarMotion.ts'
 import { createAvatarRig } from '../src/lib/avatarRig.ts'
+import { AVATAR_CONFIG } from '../src/lib/avatarConfig.ts'
+import { createAvatarModel } from '../src/lib/avatarModel.ts'
 
-const bytes = await readFile(new URL('../public/models/raul-avatar.glb', import.meta.url))
+const bytes = await readFile(new URL(`../public${AVATAR_CONFIG.previousModelUrl}`, import.meta.url))
 // Use the real GLTF parser/skin/morph binding. Only image decoding needs a browser.
 const loader = new GLTFLoader().register(() => ({
   name: 'test_image_decode',
@@ -15,7 +17,28 @@ const loader = new GLTFLoader().register(() => ({
 }))
 const { scene } = await loader.parseAsync(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '')
 
-test('served GLB matches the supplied Blender export and exposes both facial primitives', async () => {
+test('new active GLB has a usable rig, excludes the static HD duplicate and enforces a closed mouth', async () => {
+  const activeBytes = await readFile(new URL(`../public${AVATAR_CONFIG.modelUrl}`, import.meta.url))
+  const active = await loader.parseAsync(activeBytes.buffer.slice(activeBytes.byteOffset, activeBytes.byteOffset + activeBytes.byteLength), '')
+  const model = createAvatarModel(active.scene, AVATAR_CONFIG.mouthAnimation)
+  assert.equal(model.rig.rigged, true)
+  assert.equal(model.rig.faces.length, 2)
+  assert.equal(model.object.getObjectByName('Face_HD'), undefined)
+  assert.ok(active.scene.getObjectByName('Face_HD'), 'cached source remains intact')
+  assert.equal(model.object.getObjectByName('Eye_L'), undefined)
+  assert.equal(model.object.getObjectByName('Eye_R'), undefined)
+  assert.ok(Number.isFinite(model.scale) && model.scale > 0)
+  const motion = createAvatarMotion()
+  motion.morphs = { piscar: 1, respirar: 0.7, boca_sopro: 1, bochechas: 1, narinas: 0.3 }
+  model.rig.apply(motion)
+  for (const face of model.rig.faces) {
+    for (const name of ['boca_sopro', 'bochechas']) assert.equal(face.morphTargetInfluences![face.morphTargetDictionary![name]], 0)
+    assert.equal(face.morphTargetInfluences![face.morphTargetDictionary!.piscar], 1)
+    assert.equal(face.morphTargetInfluences![face.morphTargetDictionary!.respirar], 0.7)
+  }
+})
+
+test('previous GLB remains identical to the supplied Blender export with both facial primitives', async () => {
   const source = await readFile(new URL('../src/components/home/personagem.glb', import.meta.url))
   assert.deepEqual(bytes, source)
   const rig = createAvatarRig(clone(scene))
