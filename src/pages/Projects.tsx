@@ -6,14 +6,13 @@ import { ProjectMoreLink } from '../components/projects/ProjectMoreLink'
 import { ProjectText } from '../components/projects/ProjectText'
 import { databaseProject } from '../data/databaseProject'
 import { cameraProject } from '../data/cameraProject'
-import { graphProject, projectsClosing } from '../data/projects'
+import { morumbisProject } from '../data/morumbisProject'
+import { projectsClosing } from '../data/projects'
 import './projects.css'
 
 export function Projects() {
   const root = useRef<HTMLDivElement>(null)
-  const [intro, airports, music, algorithms] = graphProject.paragraphs
-  const airportLead = airports.indexOf('.') + 1
-  const musicLead = music.indexOf('.') + 1
+  const [intro, seats, match, technical] = morumbisProject.summary
   return (
     <div ref={root} className="projects-experience">
       <ProjectDrone root={root} />
@@ -22,30 +21,30 @@ export function Projects() {
         <span className="flight-anchor flight-opening" data-flight-anchor data-flight-y="0.48" data-flight-mobile-y="0.63" />
       </section>
 
-      <section id="projeto-grafos" tabIndex={-1} className="graph-project" data-flight-section aria-labelledby="graph-title">
+      <section id="projeto-morumbis" tabIndex={-1} className="graph-project" data-flight-section aria-labelledby="morumbis-title">
         <div className="container project-inner">
-          <h2 id="graph-title">{graphProject.title}</h2>
+          <h2 id="morumbis-title">{morumbisProject.title}</h2>
           <div className="graph-lead">
             <figure className="graph-art-frame">
-              <img src={graphProject.image} alt="Rede de nós e conexões luminosas em tons de azul, violeta e rosa." width="1376" height="768" loading="lazy" />
+              <img src={morumbisProject.image} alt={morumbisProject.imageAlt} width="957" height="670" loading="lazy" />
             </figure>
-            <p>{intro}</p>
+            <p><ProjectText text={intro} /></p>
             <span className="flight-anchor flight-cover" data-flight-anchor data-flight-y="0.35" />
           </div>
           <div className="graph-detail graph-airports">
-            <p><strong>{airports.slice(0, airportLead)}</strong>{airports.slice(airportLead)}</p>
+            <p><ProjectText text={seats} /></p>
             <span className="flight-anchor flight-left" data-flight-anchor data-flight-y="0.5" />
           </div>
           <div className="graph-detail graph-music">
-            <p><strong>{music.slice(0, musicLead)}</strong>{music.slice(musicLead)}</p>
+            <p><ProjectText text={match} /></p>
             <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
           </div>
           <div className="graph-detail graph-algorithms">
-            <p>{algorithms}</p>
+            <p><ProjectText text={technical} /></p>
             <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.48" />
           </div>
           <div className="graph-more">
-            <ProjectMoreLink to="/projetos/grafos" projectId="projeto-grafos" />
+            <ProjectMoreLink to={morumbisProject.route} projectId="projeto-morumbis" />
           </div>
         </div>
       </section>

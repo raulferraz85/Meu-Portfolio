@@ -7,3 +7,4 @@ dist/
 .env.*
 !.env.example
 /public/models/sem_globo.glb
+/public/images/projetos/captura correta .mp4

@@ -17,7 +17,7 @@ No PowerShell com execução de scripts restrita, usar `npm.cmd` no lugar de `np
 - Avatar identificado por uma legenda discreta “Interativo / animado no Blender” e uma pequena seta, sem interceptar a interação com o modelo.
 - Apresentação atualizada, acesso a projetos e, abaixo, links discretos “WhatsApp” e “Ver currículo”, ambos em nova aba. Os links menores podem quebrar linha em telas estreitas.
 - Tipografia local: Space Grotesk, Inter e JetBrains Mono.
-- `/projetos` apresenta cinco seções: abertura, Projeto Grafos, Projeto Banco de Dados, Câmera Contadora e encerramento. Os três projetos têm arte, descrição e “Ver mais” com conteúdo completo e screencast. Um único drone 3D acompanha a rolagem nativa com percurso medido a partir do conteúdo.
+- `/projetos` apresenta cinco seções: abertura, MorumBIS 3D, Projeto Banco de Dados, Câmera Contadora e encerramento. Os três projetos têm arte, descrição e “Ver mais” com conteúdo completo e screencast. Um único drone 3D acompanha a rolagem nativa com percurso medido a partir do conteúdo.
 - Conteúdo confirmado centralizado em `src/data/profile.ts`.
 - Avatar GLB com cabeça acompanhando o cursor, piscadas a cada 5 ± 0,8 segundos e respiração com boca fechada ao clicar, tocar ou usar Enter/Espaço. O retrato aprovado permanece como fallback. Ver `docs/avatar.md` para controles e limitações do modelo.
 - Toque direciona o olhar enquanto o dedo está sobre o avatar, sem bloquear rolagem vertical. Preferência por movimento reduzido e pausa quando oculto/fora da tela.

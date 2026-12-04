@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import { GlassButton } from './components/GlassButton'
 import { Home } from './pages/Home'
 import { Projects } from './pages/Projects'
-import { GraphProject } from './pages/GraphProject'
+import { MorumbisProject } from './pages/MorumbisProject'
 import { DatabaseProject } from './pages/DatabaseProject'
 import { CameraProject } from './pages/CameraProject'
 import { readProjectReturn } from './lib/projectNavigation'
@@ -12,7 +12,7 @@ export function App() {
   const { pathname, hash, state, key } = useLocation()
   useEffect(() => {
     const titles: Record<string, string> = {
-      '/': 'Início', '/projetos': 'Projetos', '/projetos/grafos': 'Projeto Grafos',
+      '/': 'Início', '/projetos': 'Projetos', '/projetos/morumbis': 'MorumBIS 3D',
       '/projetos/banco-de-dados': 'Projeto Banco de Dados', '/projetos/camera-contadora': 'Câmera Contadora',
     }
     document.title = `${titles[pathname] ?? 'Página não encontrada'} — Raul Ferraz`
@@ -41,7 +41,8 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projetos" element={<Projects />} />
-          <Route path="/projetos/grafos" element={<GraphProject />} />
+          <Route path="/projetos/morumbis" element={<MorumbisProject />} />
+          <Route path="/projetos/grafos" element={<Navigate to="/projetos/morumbis" replace />} />
           <Route path="/projetos/banco-de-dados" element={<DatabaseProject />} />
           <Route path="/projetos/camera-contadora" element={<CameraProject />} />
           <Route path="*" element={<section className="placeholder-page"><h1>Página não encontrada</h1><GlassButton to="/">Voltar ao início</GlassButton></section>} />

@@ -2,6 +2,13 @@
 
 Solicitação de 11/11/2026, implementada na aplicação React/TypeScript existente, sem dependências novas.
 
+## Substituição de Grafos por MorumBIS 3D (04/12/2026)
+
+- A seção de Grafos foi substituída por **MorumBIS 3D — Experiência interativa de compra de ingressos**, com a mesma estrutura (capa, três detalhes, "Ver mais") e as mesmas quatro âncoras do drone. Dados em `src/data/morumbisProject.ts`.
+- `/projetos/morumbis` substitui `/projetos/grafos`; a rota antiga redireciona para a nova. A âncora de retorno é `#projeto-morumbis`.
+- Imagem: `public/images/projetos/MorumBis.png` (957 × 670). Vídeo: `public/video_morumbis.mp4`, recomprimido em H.264 a partir de `public/images/projetos/captura correta .mp4` (3min22s), que fica fora do git por ter 183 MB.
+- Textos conferidos no código do projeto: 59.221 cadeiras (`js/dados.js`), três anéis, vistas de cima/lado/arquibancada, Dia/Noite, compras em `localStorage` por evento, partida roteirizada em `js/partida/`. Não há repositório público nem demonstração publicada, então a página não tem botões externos.
+
 ## Composição
 
 `/projetos` mantém cinco seções: abertura com título, Projeto Grafos, Projeto Banco de Dados, Câmera Contadora e encerramento. Os três projetos crescem conforme o conteúdo; as seções de tela inteira usam `100svh`, com fallback `100vh`.
