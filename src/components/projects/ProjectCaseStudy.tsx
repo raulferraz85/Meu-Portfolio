@@ -13,11 +13,13 @@ interface ProjectCaseStudyProps {
   videoNotice?: string
   returnId: string
   github?: string
+  externalLink?: { href: string; label: string }
   children: ReactNode
 }
 
-export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotice, returnId, github, children }: ProjectCaseStudyProps) {
+export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotice, returnId, github, externalLink, children }: ProjectCaseStudyProps) {
   const { state } = useLocation()
+  const link = externalLink ?? (github ? { href: github, label: 'Ver projeto no GitHub' } : undefined)
   const returnState = readProjectReturn(state, returnId)
   const returnTo = `/projetos#${returnId}`
   return (
@@ -47,7 +49,7 @@ export function ProjectCaseStudy({ title, image, video, videoCaption, videoNotic
       <div className="graph-case-copy">
         {children}
         <footer className="project-case-actions">
-          {github && <GlassButton className="project-small-button" href={github} target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <ArrowUpRight /></GlassButton>}
+          {link && <GlassButton className="project-small-button" href={link.href} target="_blank" rel="noopener noreferrer">{link.label} <ArrowUpRight /></GlassButton>}
           <GlassButton className="project-small-button" to={returnTo} state={returnState}><span aria-hidden="true">←</span> Voltar aos projetos</GlassButton>
         </footer>
       </div>

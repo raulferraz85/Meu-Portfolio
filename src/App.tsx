@@ -4,7 +4,7 @@ import { GlassButton } from './components/GlassButton'
 import { Home } from './pages/Home'
 import { Projects } from './pages/Projects'
 import { MorumbisProject } from './pages/MorumbisProject'
-import { DatabaseProject } from './pages/DatabaseProject'
+import { CenaStudioProject } from './pages/CenaStudioProject'
 import { CameraProject } from './pages/CameraProject'
 import { readProjectReturn } from './lib/projectNavigation'
 
@@ -13,7 +13,7 @@ export function App() {
   useEffect(() => {
     const titles: Record<string, string> = {
       '/': 'Início', '/projetos': 'Projetos', '/projetos/morumbis': 'MorumBIS 3D',
-      '/projetos/banco-de-dados': 'Projeto Banco de Dados', '/projetos/camera-contadora': 'Câmera Contadora',
+      '/projetos/cena-studio': 'Cena Studio', '/projetos/camera-contadora': 'Câmera Contadora',
     }
     document.title = `${titles[pathname] ?? 'Página não encontrada'} — Raul Ferraz`
   }, [pathname])
@@ -43,7 +43,8 @@ export function App() {
           <Route path="/projetos" element={<Projects />} />
           <Route path="/projetos/morumbis" element={<MorumbisProject />} />
           <Route path="/projetos/grafos" element={<Navigate to="/projetos/morumbis" replace />} />
-          <Route path="/projetos/banco-de-dados" element={<DatabaseProject />} />
+          <Route path="/projetos/banco-de-dados" element={<Navigate to="/projetos/cena-studio" replace />} />
+          <Route path="/projetos/cena-studio" element={<CenaStudioProject />} />
           <Route path="/projetos/camera-contadora" element={<CameraProject />} />
           <Route path="*" element={<section className="placeholder-page"><h1>Página não encontrada</h1><GlassButton to="/">Voltar ao início</GlassButton></section>} />
         </Routes>

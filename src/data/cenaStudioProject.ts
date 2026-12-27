@@ -1,0 +1,25 @@
+export const cenaStudioProject = {
+  title: 'Cena Studio',
+  detailTitle: 'Cena Studio — Plataforma inteligente de produção audiovisual',
+  image: '/images/projetos/cena-studio.png',
+  imageAlt: 'Ícone do Cena Studio com claquete, circuito e símbolo de reprodução em violeta neon.',
+  route: '/projetos/cena-studio',
+  externalLink: { href: 'https://cenastudio.app.br', label: 'Conhecer o Cena Studio' },
+  video: '/cena-studio.mp4',
+  summary: [
+    'Desenvolvi o **Cena Studio**, uma plataforma comercial de produção audiovisual assistida por inteligência artificial, projetada para simplificar e automatizar a criação de conteúdo, desde o desenvolvimento da ideia até a exportação do vídeo final.',
+    'A plataforma reúne **produção automatizada de vídeos, mais de 130 motion graphics, criação de animações, geração de cortes, clonagem de vozes e agentes de inteligência artificial** em um único ambiente. O sistema permite personalizar estilos de produção, criar personagens e desenvolver fluxos de trabalho adaptados às necessidades de cada criador de conteúdo.',
+    'O projeto utiliza **Java, Spring Boot, PostgreSQL, C++, Python, FFmpeg e HyperFrames**, integrando diferentes motores de inteligência artificial a uma arquitetura modular com processamento audiovisual local. A aplicação também conta com mecanismos de segurança, licenciamento comercial, testes automatizados, gerenciamento de dependências e distribuição por meio de um instalador próprio para Windows.',
+  ],
+  description: [
+    'O Cena Studio é um projeto autoral de software comercial desenvolvido para transformar o processo de produção audiovisual. Seu objetivo é reduzir a complexidade das ferramentas tradicionais de edição, utilizando inteligência artificial para automatizar tarefas e permitindo que o usuário concentre seus esforços nas decisões criativas.',
+    'A plataforma integra **Claude Code, OpenAI Codex, Antigravity e outros provedores de inteligência artificial** em fluxos de produção que abrangem pesquisa, desenvolvimento de roteiros, planejamento de cenas, narração, composição visual, renderização e exportação de vídeos. O usuário pode personalizar seu fluxo de trabalho por meio de skills e estilos próprios.',
+    'Desenvolvi uma biblioteca com **mais de 130 motion graphics reutilizáveis**, um estúdio de animações com motor de renderização próprio em C++ e um sistema de criação de estilos personalizados a partir de referências visuais. A aplicação também permite criar personagens reutilizáveis, preservando suas características e vozes entre diferentes produções.',
+    'Entre as funcionalidades estão a seleção inteligente de cortes para vídeos e podcasts, síntese e clonagem de voz com modelos locais e serviços externos, gerenciamento de mídias, pesquisa de conteúdo no YouTube, produção de histórias animadas e integração com geradores cinematográficos de vídeo.',
+    'A arquitetura utiliza **Java e Spring Boot no backend, PostgreSQL para persistência de dados, C++ para renderização de animações, Python para processamento especializado e FFmpeg e HyperFrames para composição audiovisual**. O sistema foi projetado para executar suas principais operações de processamento diretamente no computador do usuário, reduzindo a dependência de infraestrutura externa.',
+    'O projeto também contempla autenticação, armazenamento protegido de credenciais, licenciamento por assinatura criptográfica, verificação de integridade, ofuscação do código, atualizações verificadas e mecanismos de backup e recuperação. A qualidade do software é acompanhada por centenas de testes automatizados de backend, frontend e ponta a ponta.',
+    'O desenvolvimento do Cena Studio proporcionou experiência prática em **arquitetura de software, desenvolvimento full stack, integração de APIs, engenharia de inteligência artificial, processamento multimídia, segurança, automação, experiência do usuário e desenvolvimento de produtos comerciais**.',
+  ],
+  technologies: 'Java · Spring Boot · PostgreSQL · C++ · Python · TypeScript · JavaScript · FFmpeg · HyperFrames · APIs REST · Inteligência artificial generativa · Testes automatizados · Git',
+  classification: 'Projeto autoral · Produto comercial · Full Stack · Inteligência artificial',
+}

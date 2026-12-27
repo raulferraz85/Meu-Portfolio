@@ -4,7 +4,7 @@ import { ArrowUpRight } from '../components/ArrowUpRight'
 import { ProjectDrone } from '../components/projects/ProjectDrone'
 import { ProjectMoreLink } from '../components/projects/ProjectMoreLink'
 import { ProjectText } from '../components/projects/ProjectText'
-import { databaseProject } from '../data/databaseProject'
+import { cenaStudioProject } from '../data/cenaStudioProject'
 import { cameraProject } from '../data/cameraProject'
 import { morumbisProject } from '../data/morumbisProject'
 import { projectsClosing } from '../data/projects'
@@ -49,26 +49,26 @@ export function Projects() {
         </div>
       </section>
 
-      <section id="projeto-banco-de-dados" tabIndex={-1} className="graph-project database-project" data-flight-section aria-labelledby="database-title">
+      <section id="projeto-cena-studio" tabIndex={-1} className="graph-project cena-studio-project" data-flight-section aria-labelledby="cena-studio-title">
         <div className="container project-inner">
-          <h2 id="database-title">{databaseProject.title}</h2>
+          <h2 id="cena-studio-title">{cenaStudioProject.title}</h2>
           <div className="graph-lead">
             <figure className="graph-art-frame">
-              <img src={databaseProject.image} alt={databaseProject.imageAlt} width="1376" height="768" loading="lazy" />
+              <img src={cenaStudioProject.image} alt={cenaStudioProject.imageAlt} width="1254" height="1254" loading="lazy" />
             </figure>
-            <p><ProjectText text={databaseProject.summary[0]} /></p>
+            <p><ProjectText text={cenaStudioProject.summary[0]} /></p>
             <span className="flight-anchor flight-cover" data-flight-anchor data-flight-y="0.35" />
           </div>
           <div className="graph-detail graph-airports">
-            <p><ProjectText text={databaseProject.summary[1]} /></p>
+            <p><ProjectText text={cenaStudioProject.summary[1]} /></p>
             <span className="flight-anchor flight-left" data-flight-anchor data-flight-y="0.5" />
           </div>
           <div className="graph-detail">
-            <p><ProjectText text={databaseProject.summary[2]} /></p>
+            <p><ProjectText text={cenaStudioProject.summary[2]} /></p>
             <span className="flight-anchor flight-right" data-flight-anchor data-flight-y="0.5" />
           </div>
           <div className="graph-more">
-            <ProjectMoreLink to={databaseProject.route} projectId="projeto-banco-de-dados" />
+            <ProjectMoreLink to={cenaStudioProject.route} projectId="projeto-cena-studio" />
           </div>
         </div>
       </section>
